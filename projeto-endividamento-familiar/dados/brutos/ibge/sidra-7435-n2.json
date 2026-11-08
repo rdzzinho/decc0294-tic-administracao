@@ -1,0 +1,80 @@
+[
+    {
+        "NC":  "Nível Territorial (Código)",
+        "NN":  "Nível Territorial",
+        "MC":  "Unidade de Medida (Código)",
+        "MN":  "Unidade de Medida",
+        "V":  "Valor",
+        "D1C":  "Grande Região (Código)",
+        "D1N":  "Grande Região",
+        "D2C":  "Variável (Código)",
+        "D2N":  "Variável",
+        "D3C":  "Ano (Código)",
+        "D3N":  "Ano"
+    },
+    {
+        "NC":  "2",
+        "NN":  "Grande Região",
+        "MC":  "50",
+        "MN":  "Índice",
+        "V":  "0.492",
+        "D1C":  "1",
+        "D1N":  "Norte",
+        "D2C":  "10681",
+        "D2N":  "Índice de Gini do rendimento domiciliar per capita, a preços médios do ano",
+        "D3C":  "2025",
+        "D3N":  "2025"
+    },
+    {
+        "NC":  "2",
+        "NN":  "Grande Região",
+        "MC":  "50",
+        "MN":  "Índice",
+        "V":  "0.503",
+        "D1C":  "2",
+        "D1N":  "Nordeste",
+        "D2C":  "10681",
+        "D2N":  "Índice de Gini do rendimento domiciliar per capita, a preços médios do ano",
+        "D3C":  "2025",
+        "D3N":  "2025"
+    },
+    {
+        "NC":  "2",
+        "NN":  "Grande Região",
+        "MC":  "50",
+        "MN":  "Índice",
+        "V":  "0.500",
+        "D1C":  "3",
+        "D1N":  "Sudeste",
+        "D2C":  "10681",
+        "D2N":  "Índice de Gini do rendimento domiciliar per capita, a preços médios do ano",
+        "D3C":  "2025",
+        "D3N":  "2025"
+    },
+    {
+        "NC":  "2",
+        "NN":  "Grande Região",
+        "MC":  "50",
+        "MN":  "Índice",
+        "V":  "0.458",
+        "D1C":  "4",
+        "D1N":  "Sul",
+        "D2C":  "10681",
+        "D2N":  "Índice de Gini do rendimento domiciliar per capita, a preços médios do ano",
+        "D3C":  "2025",
+        "D3N":  "2025"
+    },
+    {
+        "NC":  "2",
+        "NN":  "Grande Região",
+        "MC":  "50",
+        "MN":  "Índice",
+        "V":  "0.506",
+        "D1C":  "5",
+        "D1N":  "Centro-Oeste",
+        "D2C":  "10681",
+        "D2N":  "Índice de Gini do rendimento domiciliar per capita, a preços médios do ano",
+        "D3C":  "2025",
+        "D3N":  "2025"
+    }
+]
