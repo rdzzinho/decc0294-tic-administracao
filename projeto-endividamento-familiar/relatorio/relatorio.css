@@ -1,11 +1,16 @@
 /* =====================================================================
    relatorio.css — folha de estilo do relatório em PDF
+<<<<<<< Updated upstream
    Formato A4, identidade UFMA com blocos de cor (vinho, dourado, teal).
+=======
+   Formato A4, tipografia serifada para leitura impressa, identidade UFMA.
+>>>>>>> Stashed changes
    ===================================================================== */
 
 :root {
   --vinho: #8D0333;
   --vinho-escuro: #6B0226;
+<<<<<<< Updated upstream
   --vinho-fundo: #4E0119;
   --vinho-claro: #B3235A;
   --dourado: #D4B277;
@@ -19,12 +24,26 @@
   --cinza-claro: #7A7A7A;
   --linha: #E2DDE0;
   --card: #FBF6F8;
+=======
+  --dourado: #D4B277;
+  --teal: #0AB0AB;
+  --amarelo: #FEC84D;
+  --tinta: #1A1A1A;
+  --cinza: #565656;
+  --cinza-claro: #7A7A7A;
+  --linha: #D9D9D9;
+  --card: #F6F5F4;
+>>>>>>> Stashed changes
   --papel: #FFFFFF;
 }
 
 @page {
   size: A4;
+<<<<<<< Updated upstream
   margin: 19mm 17mm 16mm;
+=======
+  margin: 20mm 18mm 18mm 18mm;
+>>>>>>> Stashed changes
 }
 
 @page :first {
@@ -37,8 +56,11 @@
 
 html {
   background: #EDEDED;
+<<<<<<< Updated upstream
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+=======
+>>>>>>> Stashed changes
 }
 
 body {
@@ -46,15 +68,23 @@ body {
   background: var(--papel);
   color: var(--tinta);
   font-family: Cambria, Georgia, "Times New Roman", serif;
+<<<<<<< Updated upstream
   font-size: 10.4pt;
   line-height: 1.56;
+=======
+  font-size: 10.6pt;
+  line-height: 1.58;
+>>>>>>> Stashed changes
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
+<<<<<<< Updated upstream
 /* (faixa fixa por página foi removida: o Chrome repete elementos
    position:fixed fora do lugar no PDF) */
 
+=======
+>>>>>>> Stashed changes
 p {
   margin: 0 0 0.62em;
   text-align: justify;
@@ -68,6 +98,7 @@ h1, h2, h3, h4 {
   page-break-after: avoid;
 }
 
+<<<<<<< Updated upstream
 /* --------------------------------------------------------- títulos de seção */
 h2 {
   display: flex;
@@ -132,10 +163,30 @@ h3::before {
 
 /* seções que sempre começam em página nova */
 .secao--quebra {
+=======
+h2 {
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.55em;
+  padding-bottom: 0.28em;
+  border-bottom: 1.6pt solid var(--dourado);
+}
+
+h3 {
+  font-size: 11.4pt;
+  font-weight: 600;
+  margin: 1.05em 0 0.35em;
+  color: var(--vinho-escuro);
+}
+
+.secao {
+>>>>>>> Stashed changes
   break-before: page;
   page-break-before: always;
 }
 
+<<<<<<< Updated upstream
 /* seções que correm no meio da página, com respiro antes do título */
 .secao--respiro {
   margin-top: 7mm;
@@ -148,12 +199,35 @@ h3::before {
   margin-bottom: 1.1em;
   padding-left: 3.4mm;
   border-left: 2.4pt solid var(--dourado);
+=======
+.secao--continua {
+  break-before: auto;
+  page-break-before: auto;
+}
+
+.num {
+  display: inline-block;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--dourado);
+  margin-right: 0.45em;
+  letter-spacing: 0.04em;
+}
+
+.lide {
+  font-size: 11.2pt;
+  color: var(--cinza);
+  line-height: 1.5;
+  margin-bottom: 1em;
+>>>>>>> Stashed changes
 }
 
 /* ---------------------------------------------------------------- capa -- */
 .capa {
   height: 297mm;
   width: 210mm;
+<<<<<<< Updated upstream
   padding: 22mm 20mm 18mm;
   display: flex;
   flex-direction: column;
@@ -162,6 +236,14 @@ h3::before {
     radial-gradient(circle at 88% 12%, rgba(212, 178, 119, 0.22) 0%, rgba(212, 178, 119, 0) 42%),
     radial-gradient(circle at 6% 92%, rgba(10, 176, 171, 0.20) 0%, rgba(10, 176, 171, 0) 40%),
     linear-gradient(158deg, #8D0333 0%, #6B0226 52%, #4E0119 100%);
+=======
+  padding: 26mm 24mm 22mm;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(141, 3, 51, 0.035) 0%, rgba(255, 255, 255, 0) 42%),
+    var(--papel);
+>>>>>>> Stashed changes
   position: relative;
   overflow: hidden;
   page-break-after: always;
@@ -171,24 +253,38 @@ h3::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
+<<<<<<< Updated upstream
   height: 4mm;
   background: linear-gradient(90deg, var(--dourado) 0%, var(--dourado) 64%, var(--teal) 64%, var(--teal) 100%);
+=======
+  height: 12mm;
+  background: linear-gradient(90deg, var(--vinho) 0%, var(--vinho) 62%, var(--dourado) 62%, var(--dourado) 100%);
+>>>>>>> Stashed changes
 }
 
 .capa::after {
   content: "";
   position: absolute;
+<<<<<<< Updated upstream
   right: -34mm;
   top: 96mm;
   width: 96mm;
   height: 96mm;
   border: 1.4pt solid rgba(212, 178, 119, 0.35);
   border-radius: 50%;
+=======
+  left: 24mm;
+  right: 24mm;
+  bottom: 20mm;
+  height: 1.2pt;
+  background: var(--dourado);
+>>>>>>> Stashed changes
 }
 
 .capa__topo {
   display: flex;
   align-items: center;
+<<<<<<< Updated upstream
   gap: 5.5mm;
   margin-bottom: 16mm;
   position: relative;
@@ -202,26 +298,49 @@ h3::before {
   padding: 2.2mm;
   background: #FFFFFF;
   border-radius: 50%;
+=======
+  gap: 6mm;
+  margin-bottom: 26mm;
+}
+
+.capa__brasao {
+  width: 22mm;
+  height: 22mm;
+  object-fit: contain;
+>>>>>>> Stashed changes
 }
 
 .capa__instituicao {
   font-family: "Segoe UI", Arial, sans-serif;
+<<<<<<< Updated upstream
   font-size: 9.4pt;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.78);
+=======
+  font-size: 9.6pt;
+  line-height: 1.42;
+  color: var(--cinza);
+>>>>>>> Stashed changes
 }
 
 .capa__instituicao strong {
   display: block;
+<<<<<<< Updated upstream
   font-size: 10.8pt;
   color: #FFFFFF;
   letter-spacing: 0.02em;
   margin-bottom: 0.6mm;
+=======
+  font-size: 10.6pt;
+  color: var(--vinho);
+  letter-spacing: 0.01em;
+>>>>>>> Stashed changes
 }
 
 .capa__selo {
   display: inline-block;
   align-self: flex-start;
+<<<<<<< Updated upstream
   position: relative;
   z-index: 1;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -244,12 +363,33 @@ h3::before {
   margin: 0 0 6mm;
   color: #FFFFFF;
   max-width: 152mm;
+=======
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8.2pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--vinho);
+  border: 0.9pt solid var(--dourado);
+  border-radius: 999px;
+  padding: 1.6mm 4.4mm;
+  margin-bottom: 9mm;
+}
+
+.capa__titulo {
+  font-size: 33pt;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 5mm;
+  color: var(--vinho);
+  max-width: 150mm;
+>>>>>>> Stashed changes
 }
 
 .capa__titulo em {
   font-family: Cambria, Georgia, serif;
   font-style: italic;
   font-weight: 400;
+<<<<<<< Updated upstream
   color: var(--dourado);
 }
 
@@ -310,11 +450,27 @@ h3::before {
 .capa__rodape {
   position: relative;
   z-index: 1;
+=======
+  color: var(--vinho-escuro);
+}
+
+.capa__subtitulo {
+  font-size: 13pt;
+  line-height: 1.45;
+  color: var(--cinza);
+  max-width: 132mm;
+  margin: 0 0 auto;
+}
+
+.capa__rodape {
+  margin-top: auto;
+>>>>>>> Stashed changes
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 8mm;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 9.2pt;
+<<<<<<< Updated upstream
   color: rgba(255, 255, 255, 0.85);
   padding: 6mm 0 7mm;
   margin-top: 8mm;
@@ -326,11 +482,23 @@ h3::before {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: rgba(254, 200, 77, 0.85);
+=======
+  color: var(--cinza);
+  padding-bottom: 8mm;
+}
+
+.capa__rodape dt {
+  font-size: 7.6pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cinza-claro);
+>>>>>>> Stashed changes
   margin-bottom: 1.2mm;
 }
 
 .capa__rodape dd {
   margin: 0 0 4mm;
+<<<<<<< Updated upstream
   color: #FFFFFF;
 }
 
@@ -342,11 +510,26 @@ h3::before {
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.55);
   margin: 0;
+=======
+  color: var(--tinta);
+}
+
+.capa__nota {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8pt;
+  line-height: 1.5;
+  color: var(--cinza-claro);
+  padding-bottom: 8mm;
+>>>>>>> Stashed changes
 }
 
 /* ------------------------------------------------------------- sumário -- */
 .sumario {
+<<<<<<< Updated upstream
   margin: 0 0 7mm;
+=======
+  margin: 0 0 6mm;
+>>>>>>> Stashed changes
   padding: 0;
   list-style: none;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -355,6 +538,7 @@ h3::before {
 
 .sumario li {
   display: flex;
+<<<<<<< Updated upstream
   align-items: center;
   gap: 3.5mm;
   padding: 1.7mm 0;
@@ -395,12 +579,41 @@ h3::before {
 
 .ficha strong {
   color: var(--vinho);
+=======
+  gap: 3mm;
+  padding: 1.5mm 0;
+  border-bottom: 0.5pt dotted var(--linha);
+}
+
+.sumario li span:first-child {
+  color: var(--dourado);
+  font-weight: 700;
+  min-width: 5mm;
+}
+
+.ficha {
+  background: var(--card);
+  border-left: 3pt solid var(--teal);
+  padding: 4.5mm 5mm;
+  margin: 6mm 0 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.55;
+  color: var(--cinza);
+}
+
+.ficha strong {
+  color: var(--tinta);
+>>>>>>> Stashed changes
 }
 
 /* -------------------------------------------------------------- tabela -- */
 .tabela {
   width: 100%;
+<<<<<<< Updated upstream
   table-layout: fixed;
+=======
+>>>>>>> Stashed changes
   border-collapse: collapse;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 8.6pt;
@@ -412,6 +625,7 @@ h3::before {
 .tabela caption {
   caption-side: top;
   text-align: left;
+<<<<<<< Updated upstream
   font-size: 8pt;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -419,11 +633,19 @@ h3::before {
   color: var(--vinho);
   padding: 0 0 1.8mm 2.4mm;
   border-left: 2.6pt solid var(--dourado);
+=======
+  font-size: 8.2pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cinza-claro);
+  padding-bottom: 1.6mm;
+>>>>>>> Stashed changes
 }
 
 .tabela th {
   text-align: left;
   font-weight: 600;
+<<<<<<< Updated upstream
   font-size: 8.2pt;
   line-height: 1.3;
   color: #FFFFFF;
@@ -434,39 +656,61 @@ h3::before {
 
 .tabela th + th {
   border-left: 0.6pt solid rgba(255, 255, 255, 0.22);
+=======
+  color: var(--vinho);
+  border-bottom: 1pt solid var(--vinho);
+  padding: 1.6mm 2mm;
+  background: #FAF7F8;
+>>>>>>> Stashed changes
 }
 
 .tabela td {
   padding: 1.5mm 2mm;
   border-bottom: 0.5pt solid var(--linha);
   color: var(--tinta);
+<<<<<<< Updated upstream
   line-height: 1.35;
+=======
+>>>>>>> Stashed changes
   vertical-align: top;
 }
 
 .tabela tbody tr:nth-child(even) td {
+<<<<<<< Updated upstream
   background: #FBF6F8;
 }
 
 .tabela tbody tr.total td {
   background: #F8EFDC;
   border-bottom: 0.8pt solid var(--dourado);
+=======
+  background: #FBFAFA;
+>>>>>>> Stashed changes
 }
 
 .tabela .num,
 .tabela .valor {
   text-align: right;
   font-variant-numeric: tabular-nums;
+<<<<<<< Updated upstream
 }
 
 .tabela .valor {
   font-weight: 700;
   color: var(--vinho);
   white-space: nowrap;
+=======
+  white-space: nowrap;
+}
+
+.tabela .valor {
+  font-weight: 600;
+>>>>>>> Stashed changes
 }
 
 .tabela--compacta td,
 .tabela--compacta th {
+<<<<<<< Updated upstream
   padding: 1.15mm 1.8mm;
   font-size: 8.2pt;
 }
@@ -482,6 +726,12 @@ h3::before {
   font-size: 9pt;
 }
 
+=======
+  padding: 1.1mm 1.8mm;
+  font-size: 8.2pt;
+}
+
+>>>>>>> Stashed changes
 .nota-tabela {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 7.8pt;
@@ -494,11 +744,14 @@ h3::before {
 /* --------------------------------------------------------------- figura -- */
 .figura {
   margin: 3mm 0 6mm;
+<<<<<<< Updated upstream
   padding: 3mm 3mm 2.4mm;
   background: #FCF8FA;
   border: 0.7pt solid #F0E3E9;
   border-top: 2.4pt solid var(--teal);
   border-radius: 1.6mm;
+=======
+>>>>>>> Stashed changes
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -519,7 +772,11 @@ h3::before {
 
 .figura figcaption strong {
   color: var(--vinho);
+<<<<<<< Updated upstream
   font-weight: 700;
+=======
+  font-weight: 600;
+>>>>>>> Stashed changes
 }
 
 .figura .fonte {
@@ -533,13 +790,18 @@ h3::before {
 .destaques {
   display: grid;
   grid-template-columns: 1fr 1fr;
+<<<<<<< Updated upstream
   gap: 3.4mm;
+=======
+  gap: 3mm;
+>>>>>>> Stashed changes
   margin: 3mm 0 5mm;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
 .destaque {
+<<<<<<< Updated upstream
   position: relative;
   overflow: hidden;
   margin: 0;
@@ -588,12 +850,34 @@ h3::before {
 .destaque dd {
   position: relative;
   z-index: 1;
+=======
+  border: 0.7pt solid var(--linha);
+  border-top: 2.2pt solid var(--vinho);
+  padding: 3mm 3.4mm;
+  background: #FFFFFF;
+}
+
+.destaque--teal { border-top-color: var(--teal); }
+.destaque--dourado { border-top-color: var(--dourado); }
+
+.destaque dt {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 7.6pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cinza-claro);
+  margin-bottom: 1mm;
+}
+
+.destaque dd {
+>>>>>>> Stashed changes
   margin: 0;
 }
 
 .destaque .valor {
   display: block;
   font-family: "Segoe UI", Arial, sans-serif;
+<<<<<<< Updated upstream
   font-size: 21pt;
   font-weight: 700;
   color: #FFFFFF;
@@ -601,10 +885,23 @@ h3::before {
   letter-spacing: -0.025em;
 }
 
+=======
+  font-size: 17pt;
+  font-weight: 700;
+  color: var(--vinho);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.destaque--teal .valor { color: var(--teal); }
+.destaque--dourado .valor { color: #A07B26; }
+
+>>>>>>> Stashed changes
 .destaque .rotulo {
   display: block;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 8pt;
+<<<<<<< Updated upstream
   color: rgba(255, 255, 255, 0.88);
   margin-top: 1.6mm;
   line-height: 1.38;
@@ -618,10 +915,22 @@ h3::before {
 .cartoes {
   display: grid;
   gap: 2.6mm;
+=======
+  color: var(--cinza);
+  margin-top: 1.2mm;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- cards -- */
+.cartoes {
+  display: grid;
+  gap: 3mm;
+>>>>>>> Stashed changes
   margin-top: 2mm;
 }
 
 .cartao {
+<<<<<<< Updated upstream
   display: grid;
   grid-template-columns: 46mm 1fr;
   gap: 0 5mm;
@@ -630,10 +939,16 @@ h3::before {
   border-radius: 2mm;
   padding: 2.9mm 3.4mm;
   background: #FCF7F9;
+=======
+  border: 0.7pt solid var(--linha);
+  border-left: 2.6pt solid var(--vinho);
+  padding: 3.4mm 3.8mm;
+>>>>>>> Stashed changes
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
+<<<<<<< Updated upstream
 .cartao__valor {
   padding-right: 4mm;
   border-right: 0.6pt solid rgba(26, 26, 26, 0.09);
@@ -684,20 +999,46 @@ h3::before {
 
 .cartao h3::before {
   display: none;
+=======
+.cartao--teal { border-left-color: var(--teal); }
+.cartao--dourado { border-left-color: var(--dourado); }
+.cartao--neutral { border-left-color: #9A9A9A; }
+
+.cartao__tag {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 7.2pt;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--cinza-claro);
+}
+
+.cartao h3 {
+  font-size: 10.4pt;
+  margin: 1mm 0 1.6mm;
+  color: var(--tinta);
+  font-weight: 600;
+>>>>>>> Stashed changes
 }
 
 .cartao__dado {
   font-family: "Segoe UI", Arial, sans-serif;
+<<<<<<< Updated upstream
   font-size: 7.4pt;
   line-height: 1.35;
   color: var(--cinza);
   margin: 1.6mm 0 0;
   text-align: left;
   hyphens: none;
+=======
+  font-size: 8.4pt;
+  color: var(--cinza);
+  margin: 0 0 1.8mm;
+>>>>>>> Stashed changes
 }
 
 .cartao__dado strong {
   color: var(--vinho);
+<<<<<<< Updated upstream
   font-size: 15pt;
   display: block;
   line-height: 1.1;
@@ -712,22 +1053,40 @@ h3::before {
 .cartao__texto {
   font-size: 9.1pt;
   line-height: 1.45;
+=======
+  font-size: 13pt;
+  display: block;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.cartao__texto {
+  font-size: 9.6pt;
+  line-height: 1.52;
+>>>>>>> Stashed changes
   margin: 0;
 }
 
 .cartao__fonte {
   font-family: "Segoe UI", Arial, sans-serif;
+<<<<<<< Updated upstream
   font-size: 7.1pt;
   color: var(--cinza-claro);
   margin: 1.4mm 0 0;
   padding-top: 1mm;
   border-top: 0.5pt dotted #DCD2D7;
+=======
+  font-size: 7.4pt;
+  color: var(--cinza-claro);
+  margin: 1.6mm 0 0;
+>>>>>>> Stashed changes
 }
 
 /* --------------------------------------------------------------- listas -- */
 .lista-conclusoes,
 .lista-limites {
   margin: 0 0 4mm;
+<<<<<<< Updated upstream
   padding: 0;
   list-style: none;
   counter-reset: item;
@@ -756,12 +1115,27 @@ h3::before {
   font-weight: 700;
   text-align: center;
   line-height: 6mm;
+=======
+  padding-left: 5.5mm;
+}
+
+.lista-conclusoes li,
+.lista-limites li {
+  margin-bottom: 2.2mm;
+  text-align: justify;
+}
+
+.lista-limites li {
+  font-size: 9.9pt;
+  color: var(--cinza);
+>>>>>>> Stashed changes
 }
 
 .lista-conclusoes strong {
   color: var(--vinho);
 }
 
+<<<<<<< Updated upstream
 .lista-limites li {
   background: #FDF9EF;
   border-left: 2.6pt solid var(--dourado);
@@ -835,17 +1209,36 @@ h3::before {
   padding: 0 0 2.6mm 5mm;
   border-left: 1.6pt solid #EBDCE3;
   border-bottom: 0.5pt dotted #EFE8EB;
+=======
+/* ------------------------------------------------------------ referências -- */
+.referencias {
+  padding-left: 0;
+  list-style: none;
+  font-size: 9.4pt;
+}
+
+.referencias li {
+  margin-bottom: 2.6mm;
+  padding-left: 6mm;
+  text-indent: -6mm;
+>>>>>>> Stashed changes
   line-height: 1.45;
   word-break: break-word;
 }
 
 .referencias .fonte-nome {
+<<<<<<< Updated upstream
   font-weight: 700;
   color: var(--vinho);
+=======
+  font-weight: 600;
+  color: var(--tinta);
+>>>>>>> Stashed changes
 }
 
 /* --------------------------------------------------------------- anexos -- */
 .anexo h2 {
+<<<<<<< Updated upstream
   font-size: 13.4pt;
 }
 
@@ -857,6 +1250,24 @@ h3::before {
   margin-top: 9mm;
   padding-top: 5mm;
   border-top: 1.2pt solid var(--dourado);
+=======
+  font-size: 13pt;
+}
+
+.codigo {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8pt;
+  background: var(--card);
+  border-left: 2.4pt solid var(--dourado);
+  padding: 3mm 3.6mm;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  color: #2A2A2A;
+}
+
+.assinatura {
+  margin-top: 10mm;
+>>>>>>> Stashed changes
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 9pt;
   color: var(--cinza);
@@ -864,11 +1275,20 @@ h3::before {
 
 .assinatura strong {
   display: block;
+<<<<<<< Updated upstream
   color: var(--vinho);
   font-size: 10pt;
+=======
+  color: var(--tinta);
+  font-size: 9.6pt;
+>>>>>>> Stashed changes
 }
 
 @media print {
   html { background: #FFFFFF; }
+<<<<<<< Updated upstream
+=======
+  body { font-size: 10.6pt; }
+>>>>>>> Stashed changes
   a { color: inherit; text-decoration: none; }
 }
