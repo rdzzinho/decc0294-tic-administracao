@@ -92,9 +92,8 @@
     <li><span>9</span><span>Leitura econômica</span></li>
     <li><span>10</span><span>Conclusões</span></li>
     <li><span>11</span><span>Limitações</span></li>
-    <li><span>—</span><span>Referências</span></li>
     <li><span>A</span><span>Série anual da PEIC</span></li>
-    <li><span>B</span><span>Reprodução</span></li>
+    <li><span>—</span><span>Referências</span></li>
   </ol>
 
   <div class="ficha">
@@ -624,6 +623,34 @@
   </div>
 </section>
 
+<!-- ========================================================= ANEXO A -->
+<section class="secao secao--quebra anexo">
+  <h2><span class="num">A</span>Série anual da PEIC</h2>
+
+  <p>
+    Valores de dezembro de cada ano — ou do último mês disponível —, em percentual das
+    famílias entrevistadas.
+  </p>
+
+  <table class="tabela tabela--compacta tabela--anexo">
+    <colgroup><col style="width:14%"><col style="width:22%"><col style="width:22%"><col style="width:21%"><col style="width:21%"></colgroup>
+    <thead>
+      <tr>
+        <th>Ano</th>
+        <th class="num">Endividadas</th>
+        <th class="num">Com atraso</th>
+        <th class="num">Sem condições</th>
+        <th class="num">Comprometimento</th>
+      </tr>
+    </thead>
+    <tbody data-tabela="peic-anual"></tbody>
+  </table>
+  <p class="nota-tabela">
+    Fonte: CNC/PEIC. A série completa, com os <span data-v="n-peic"></span>, está no
+    arquivo <em>dados/processados/peic.csv</em> do projeto.
+  </p>
+</section>
+
 <!-- =================================================== REFERÊNCIAS -->
 <section class="secao secao--quebra">
   <h2>Referências</h2>
@@ -676,63 +703,6 @@
       trajetória e desigualdades regionais (2010–2026). Relatório de análise de dados — DECC0294,
       Curso de Administração, Universidade Federal do Maranhão. São Luís, 2026.
     </p>
-  </div>
-</section>
-
-<!-- ========================================================= ANEXO A -->
-<section class="secao secao--quebra anexo">
-  <h2><span class="num">A</span>Série anual da PEIC</h2>
-
-  <p>
-    Valores de dezembro de cada ano — ou do último mês disponível —, em percentual das
-    famílias entrevistadas.
-  </p>
-
-  <table class="tabela tabela--compacta">
-    <colgroup><col style="width:14%"><col style="width:22%"><col style="width:22%"><col style="width:21%"><col style="width:21%"></colgroup>
-    <thead>
-      <tr>
-        <th>Ano</th>
-        <th class="num">Endividadas</th>
-        <th class="num">Com atraso</th>
-        <th class="num">Sem condições</th>
-        <th class="num">Comprometimento</th>
-      </tr>
-    </thead>
-    <tbody data-tabela="peic-anual"></tbody>
-  </table>
-  <p class="nota-tabela">
-    Fonte: CNC/PEIC. A série completa, com os <span data-v="n-peic"></span>, está no
-    arquivo <em>dados/processados/peic.csv</em> do projeto.
-  </p>
-</section>
-
-<!-- ========================================================= ANEXO B -->
-<section class="secao anexo">
-  <h2><span class="num">B</span>Reprodução</h2>
-
-  <p>
-    O projeto é reproduzível: um script baixa as séries das APIs oficiais, normaliza os dados e
-    gera o arquivo consumido pelo painel e por este relatório. Um segundo script executa as
-    verificações descritas na seção 3.
-  </p>
-
-  <div class="codigo"># 1. baixar e normalizar os dados oficiais
-powershell -ExecutionPolicy Bypass -File scripts\atualizar-dados.ps1
-
-# 2. validar integridade (32 verificações)
-powershell -ExecutionPolicy Bypass -File scripts\validar-dados.ps1
-
-# 3. gerar este PDF (requer Microsoft Edge)
-msedge --headless --disable-gpu --no-pdf-header-footer ^
-       --print-to-pdf="Relatorio-Endividamento-Familiar.pdf" ^
-       "http://localhost:8080/relatorio/relatorio.html"</div>
-
-  <div class="ficha">
-    <strong>Arquivos do projeto.</strong>
-    <em>index.html</em> (painel interativo), <em>dados/processados/dados.json</em> (base normalizada),
-    <em>peic.csv</em> e <em>bcb-series.csv</em> (séries abertas), <em>docs/</em> (fontes e metodologia)
-    e <em>scripts/</em> (coleta, validação e servidor local).
   </div>
 </section>
 

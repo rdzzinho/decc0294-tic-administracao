@@ -471,6 +471,17 @@ h3::before {
   font-size: 8.2pt;
 }
 
+/* tabela de anexo: mais arejada, para ocupar a página sem parecer vazia */
+.tabela--anexo td {
+  padding: 2.55mm 2.4mm;
+  font-size: 9.5pt;
+}
+
+.tabela--anexo th {
+  padding: 2.6mm 2.4mm;
+  font-size: 9pt;
+}
+
 .nota-tabela {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 7.8pt;
@@ -840,20 +851,6 @@ h3::before {
 
 .anexo h2 .num {
   background: var(--teal);
-}
-
-.codigo {
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 7.5pt;
-  background: #241A1F;
-  color: #F5EDE6;
-  border-left: 3pt solid var(--dourado);
-  border-radius: 0 2mm 2mm 0;
-  padding: 2.8mm 3.6mm;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 .assinatura {
