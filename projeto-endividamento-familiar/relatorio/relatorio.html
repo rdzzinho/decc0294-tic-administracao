@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endividamento das Famílias Brasileiras — Relatório</title>
+<link rel="stylesheet" href="relatorio.css">
+</head>
+<body>
+
+<!-- ============================================================ CAPA -->
+<section class="capa">
+  <div class="capa__topo">
+    <img class="capa__brasao" src="../assets/img/ufma-brasao.png" alt="Brasão da Universidade Federal do Maranhão">
+    <div class="capa__instituicao">
+      <strong>Universidade Federal do Maranhão</strong>
+      Curso de Administração<br>
+      DECC0294 — Tecnologia da Informação e Comunicação Aplicada à Administração
+    </div>
+  </div>
+
+  <span class="capa__selo">Relatório de análise de dados</span>
+
+  <h1 class="capa__titulo">Endividamento das <em>famílias brasileiras</em></h1>
+  <p class="capa__subtitulo">
+    Indicadores, trajetória e desigualdades regionais a partir dos dados oficiais
+    do Banco Central do Brasil, do IBGE e da CNC/PEIC — 2010 a 2026.
+  </p>
+
+  <div class="capa__rodape">
+    <div>
+      <dl>
+        <dt>Autor</dt>
+        <dd>Richard Castro</dd>
+        <dt>Disciplina</dt>
+        <dd>DECC0294 · TIC Aplicada à Administração</dd>
+      </dl>
+    </div>
+    <div>
+      <dl>
+        <dt>Semestre</dt>
+        <dd>2026.2</dd>
+        <dt>Local e data</dt>
+        <dd>São Luís, novembro de 2026</dd>
+      </dl>
+    </div>
+  </div>
+
+  <p class="capa__nota">
+    Documento gerado a partir do painel analítico do projeto. Todos os números são lidos
+    dos arquivos de dados baixados das APIs oficiais; nenhum valor foi digitado manualmente.
+  </p>
+</section>
+
+<!-- ======================================================== SUMÁRIO -->
+<section class="secao secao--quebra">
+  <h2>Sumário</h2>
+
+  <ol class="sumario">
+    <li><span>1</span><span>Apresentação</span></li>
+    <li><span>2</span><span>Objetivo e perguntas de análise</span></li>
+    <li><span>3</span><span>Fontes, séries e método</span></li>
+    <li><span>4</span><span>Panorama atual do endividamento</span></li>
+    <li><span>5</span><span>Trajetória histórica</span></li>
+    <li><span>6</span><span>Serviço da dívida e inadimplência</span></li>
+    <li><span>7</span><span>Composição da carteira e tipos de dívida</span></li>
+    <li><span>8</span><span>Dimensão regional</span></li>
+    <li><span>9</span><span>Leitura econômica</span></li>
+    <li><span>10</span><span>Conclusões</span></li>
+    <li><span>11</span><span>Limitações</span></li>
+    <li><span>—</span><span>Referências</span></li>
+    <li><span>A</span><span>Série anual da PEIC</span></li>
+    <li><span>B</span><span>Reprodução e validação</span></li>
+  </ol>
+
+  <div class="ficha">
+    <strong>Ficha técnica.</strong>
+    Painel publicado em <span data-v="gerado"></span>.
+    Recorte temporal: <span data-v="recorte"></span>.
+    Séries do Banco Central: <span data-v="n-bcb"></span>.
+    Série mensal da PEIC: <span data-v="n-peic"></span>.
+    Última competência disponível: BCB em <span data-v="comp-bcb"></span> e PEIC em <span data-v="comp-peic"></span>.
+    Os indicadores de renda e desigualdade vêm da PNAD Contínua de <span data-v="ano-ibge"></span>.
+    Moeda: real (R$). Valores de saldo em bilhões e trilhões.
+  </div>
+</section>
+
+<!-- ==================================================== 1 APRESENTAÇÃO -->
+<section class="secao secao--quebra">
+  <h2><span class="num">1</span>Apresentação</h2>
+
+  <p class="lide">
+    O endividamento das famílias deixou de ser um tema de conjuntura para se tornar
+    uma questão estrutural do orçamento doméstico brasileiro.
+  </p>
+
+  <p>
+    Entre 2005 e 2026, o estoque de crédito das pessoas físicas com o Sistema Financeiro
+    Nacional passou de menos de um quinto para cerca de metade da renda anual das famílias.
+    No mesmo período, a oferta de crédito se diversificou: consignado, cartão, crédito pessoal,
+    financiamento de veículos e crédito imobiliário passaram a disputar espaço no orçamento
+    das famílias, cada um com prazo, custo e garantia diferentes.
+  </p>
+
+  <p>
+    A expansão do crédito tem duas faces. De um lado, permite antecipar consumo e investir em
+    bens duráveis, sobretudo habitação. De outro, transforma renda futura em compromisso presente:
+    uma parcela da renda mensal deixa de estar disponível para outras necessidades. Quando essa
+    parcela cresce mais rápido que a renda, a margem de manobra do orçamento familiar se reduz,
+    e choques de renda ou de juros passam a ter efeito maior sobre a capacidade de pagamento.
+  </p>
+
+  <p>
+    Este relatório reúne três fontes oficiais que medem o fenômeno por ângulos distintos — o
+    estoque de crédito do Banco Central, a percepção declarada das famílias na pesquisa da CNC
+    e a distribuição de renda do IBGE — e as trata de forma articulada, sem misturar o que cada
+    uma mede. O resultado é um retrato descritivo do nível, da trajetória, da composição e da
+    distribuição regional da dívida das famílias brasileiras.
+  </p>
+</section>
+
+<!-- ======================================================== 2 OBJETIVO -->
+<section class="secao secao--continua">
+  <h2><span class="num">2</span>Objetivo e perguntas de análise</h2>
+
+  <p>
+    O objetivo é caracterizar o endividamento das famílias brasileiras no período recente,
+    com base em dados secundários oficiais, respondendo a quatro perguntas:
+  </p>
+
+  <ol class="lista-conclusoes">
+    <li><strong>Nível.</strong> Qual é o patamar atual dos indicadores de endividamento,
+        comprometimento de renda e inadimplência?</li>
+    <li><strong>Trajetória.</strong> Como esses indicadores evoluíram desde 2005 e o que
+        mudou nos últimos anos?</li>
+    <li><strong>Composição.</strong> Quais modalidades concentram o estoque de crédito e
+        quais tipos de dívida as famílias mais declaram?</li>
+    <li><strong>Território.</strong> Como a renda média regional altera o peso relativo
+        de uma mesma dívida?</li>
+  </ol>
+
+  <p>
+    O relatório é <strong>descritivo</strong>. Não se estima relação causal entre juros, renda,
+    crédito e inadimplência, nem se projeta trajetória futura. Quando um indicador é derivado
+    por cálculo próprio, isso é declarado no texto; quando duas fontes medem universos
+    diferentes, a diferença é explicitada em vez de harmonizada.
+  </p>
+</section>
+
+<!-- ========================================================= 3 FONTES -->
+<section class="secao">
+  <h2><span class="num">3</span>Fontes, séries e método</h2>
+
+  <p>
+    Foram usadas três bases oficiais, cada uma com universo e metodologia próprios. A
+    Tabela 1 resume as séries utilizadas.
+  </p>
+
+  <table class="tabela tabela--compacta">
+    <caption>Tabela 1 — Séries utilizadas e cobertura temporal</caption>
+    <colgroup><col style="width:34%"><col style="width:17%"><col style="width:23%"><col style="width:26%"></colgroup>
+    <thead>
+      <tr>
+        <th>Indicador</th>
+        <th>Código / tabela</th>
+        <th>Unidade</th>
+        <th>Período</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Endividamento das famílias com o SFN</td><td>SGS 29037</td><td>% da renda em 12 meses</td><td>jan/2005 – ago/2026</td></tr>
+      <tr><td>Endividamento, exceto crédito habitacional</td><td>SGS 29038</td><td>% da renda em 12 meses</td><td>jan/2005 – ago/2026</td></tr>
+      <tr><td>Comprometimento da renda com o serviço da dívida</td><td>SGS 29033</td><td>% da renda mensal</td><td>mar/2005 – ago/2026</td></tr>
+      <tr><td>Comprometimento com juros</td><td>SGS 29034</td><td>% da renda mensal</td><td>mar/2005 – ago/2026</td></tr>
+      <tr><td>Comprometimento com amortização</td><td>SGS 29036</td><td>% da renda mensal</td><td>mar/2005 – ago/2026</td></tr>
+      <tr><td>Inadimplência da carteira de pessoas físicas</td><td>SGS 21084</td><td>% da carteira</td><td>mar/2011 – set/2026</td></tr>
+      <tr><td>Saldo da carteira de pessoas físicas</td><td>SGS 20541</td><td>R$ milhões</td><td>mar/2007 – set/2026</td></tr>
+      <tr><td>Saldo por modalidade de crédito</td><td>SGS 20573 a 20612</td><td>R$ milhões</td><td>mar/2007 – set/2026</td></tr>
+      <tr><td>Famílias endividadas (PEIC)</td><td>CNC/PEIC</td><td>% das famílias</td><td>jan/2010 – set/2026</td></tr>
+      <tr><td>Tipos de dívida declarados</td><td>DIEESE, com base na PEIC</td><td>% das famílias endividadas</td><td>2019 e 2026</td></tr>
+      <tr><td>Rendimento médio real por região</td><td>SIDRA 7437</td><td>R$ por mês</td><td>2019 e 2025</td></tr>
+      <tr><td>Índice de Gini por região</td><td>SIDRA 7435</td><td>índice (0 a 1)</td><td>2025</td></tr>
+    </tbody>
+  </table>
+  <p class="nota-tabela">
+    SFN: Sistema Financeiro Nacional. Séries do BCB consultadas no Sistema Gerenciador de Séries
+    Temporais (SGS), com ajuste sazonal nas séries de comprometimento. A PEIC é mensal e cobre
+    capitais e Distrito Federal. Renda e Gini vêm da PNAD Contínua anual.
+  </p>
+
+  <h3>Procedimento</h3>
+
+  <p>
+    Os dados foram baixados por script, normalizados em um único arquivo e submetidos a
+    <span data-v="n-checagens"></span> verificações automáticas de integridade: cobertura temporal,
+    ordem cronológica, ausência de lacunas e de duplicidades, coerência de unidades, conferência
+    de valores publicados e identidade contábil entre as séries de comprometimento. A identidade
+    <em>juros + amortização = comprometimento total</em> foi testada em todos os meses e se mantém
+    dentro da tolerância de arredondamento.
+  </p>
+
+  <p>
+    O único indicador construído neste trabalho é o <strong>índice de pressão relativa</strong>,
+    definido como <em>100 × (renda média do Brasil ÷ renda média da região)</em>. Com o Brasil
+    fixado em 100, valores acima de 100 indicam que a mesma despesa de dívida consome parcela
+    maior da renda média local. O índice é uma estimativa derivada da renda, não uma taxa
+    regional observada de endividamento, e é apresentado sempre com essa ressalva.
+  </p>
+</section>
+
+<!-- ====================================================== 4 PANORAMA -->
+<section class="secao">
+  <h2><span class="num">4</span>Panorama atual do endividamento</h2>
+
+  <div class="destaques">
+    <dl class="destaque">
+      <dt>Famílias endividadas</dt>
+      <dd>
+        <span class="valor" data-v="peic-end"></span>
+        <span class="rotulo" data-v="peic-end-rotulo"></span>
+      </dd>
+    </dl>
+    <dl class="destaque destaque--teal">
+      <dt>Dívida sobre a renda anual</dt>
+      <dd>
+        <span class="valor" data-v="bcb-end"></span>
+        <span class="rotulo">estoque de crédito das pessoas físicas com o SFN</span>
+      </dd>
+    </dl>
+    <dl class="destaque destaque--dourado">
+      <dt>Comprometimento da renda</dt>
+      <dd>
+        <span class="valor" data-v="bcb-comp"></span>
+        <span class="rotulo">parcela da renda mensal comprometida com o serviço da dívida</span>
+      </dd>
+    </dl>
+    <dl class="destaque destaque--teal">
+      <dt>Inadimplência da carteira PF</dt>
+      <dd>
+        <span class="valor" data-v="bcb-inad"></span>
+        <span class="rotulo">saldo com atraso superior a 90 dias</span>
+      </dd>
+    </dl>
+  </div>
+
+  <table class="tabela">
+    <caption>Tabela 2 — Indicadores selecionados e variação em doze meses</caption>
+    <colgroup><col style="width:37%"><col style="width:12%"><col style="width:15%"><col style="width:14%"><col style="width:22%"></colgroup>
+    <thead>
+      <tr>
+        <th>Indicador</th>
+        <th class="num">Valor</th>
+        <th class="num">12 meses antes</th>
+        <th class="num">Variação</th>
+        <th>Competência</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Famílias com dívidas (PEIC)</td><td class="valor" data-v="t-peic-end"></td><td class="num" data-v="t-peic-end-12"></td><td class="num" data-v="t-peic-end-var"></td><td data-v="t-peic-mes"></td></tr>
+      <tr><td>Famílias com contas em atraso (PEIC)</td><td class="valor" data-v="t-peic-atraso"></td><td class="num" data-v="t-peic-atraso-12"></td><td class="num" data-v="t-peic-atraso-var"></td><td data-v="t-peic-mes"></td></tr>
+      <tr><td>Famílias sem condições de pagar (PEIC)</td><td class="valor" data-v="t-peic-sem"></td><td class="num" data-v="t-peic-sem-12"></td><td class="num" data-v="t-peic-sem-var"></td><td data-v="t-peic-mes"></td></tr>
+      <tr><td>Endividamento sobre a renda anual (BCB)</td><td class="valor" data-v="t-bcb-end"></td><td class="num" data-v="t-bcb-end-12"></td><td class="num" data-v="t-bcb-end-var"></td><td data-v="t-bcb-mes"></td></tr>
+      <tr><td>Comprometimento da renda (BCB)</td><td class="valor" data-v="t-bcb-comp"></td><td class="num" data-v="t-bcb-comp-12"></td><td class="num" data-v="t-bcb-comp-var"></td><td data-v="t-bcb-mes"></td></tr>
+      <tr><td>Inadimplência da carteira PF (BCB)</td><td class="valor" data-v="t-bcb-inad"></td><td class="num" data-v="t-bcb-inad-12"></td><td class="num" data-v="t-bcb-inad-var"></td><td data-v="t-bcb-inad-mes"></td></tr>
+    </tbody>
+  </table>
+  <p class="nota-tabela">
+    Variação em pontos percentuais. Fontes com universos distintos: a PEIC mede famílias,
+    o BCB mede a carteira do Sistema Financeiro Nacional. Os valores não devem ser somados
+    nem comparados diretamente entre si.
+  </p>
+
+  <p>
+    O quadro atual combina <strong>nível elevado de dívida</strong> com <strong>inadimplência
+    contida</strong>. A pesquisa da CNC indica que <span data-v="peic-end"></span> das famílias
+    têm alguma dívida em <span data-v="comp-peic"></span>, patamar próximo ao recorde da série.
+    O Banco Central registra estoque de crédito equivalente a <span data-v="bcb-end"></span> da
+    renda acumulada em doze meses e comprometimento de <span data-v="bcb-comp"></span> da renda
+    mensal com o serviço da dívida.
+  </p>
+
+  <p>
+    A taxa de inadimplência da carteira de pessoas físicas está em <span data-v="bcb-inad"></span>.
+    O contraste com os <span data-v="peic-atraso"></span> de famílias que declaram contas em atraso
+    na PEIC não é contradição: são medidas de objetos diferentes. A primeira é a proporção do
+    <em>saldo da carteira</em> com atraso acima de 90 dias; a segunda é a proporção de
+    <em>famílias</em> que relatam atraso, independentemente do valor ou do tempo.
+  </p>
+</section>
+
+<!-- ======================================================= 5 TRAJETÓRIA -->
+<section class="secao">
+  <h2><span class="num">5</span>Trajetória histórica</h2>
+
+  <figure class="figura">
+    <canvas id="g-endividamento" width="660" height="252"></canvas>
+    <figcaption>
+      <strong>Figura 1 — Endividamento das famílias com o Sistema Financeiro Nacional, 2005–2026.</strong>
+      Estoque de dívida como proporção da renda acumulada em doze meses, com e sem crédito habitacional.
+      <span class="fonte">Fonte: Banco Central do Brasil, SGS 29037 e 29038.</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    O indicador saiu de <span data-v="end-min"></span> em <span data-v="end-min-data"></span>
+    para <span data-v="bcb-end"></span> em <span data-v="comp-bcb"></span>. O crescimento não foi
+    linear: concentrou-se na segunda metade da década de 2000 e voltou a acelerar no período
+    recente. A distância entre a linha total e a linha sem habitação — hoje de
+    <span data-v="gap-habitacao"></span> pontos percentuais — mostra o peso do financiamento
+    imobiliário no estoque.
+  </p>
+
+  <p>
+    A comparação entre as duas linhas é informativa. O crédito habitacional responde por cerca de
+    um terço do endividamento total e tem lógica própria: prazo longo, garantia real e prestação
+    relativamente estável. O endividamento sem habitação, mais sensível a cartão, consignado e
+    crédito pessoal, é o que melhor reflete a pressão de curto prazo sobre o orçamento familiar.
+    Em <span data-v="comp-bcb"></span>, esse componente estava em <span data-v="bcb-exhab"></span>.
+  </p>
+
+  <figure class="figura">
+    <canvas id="g-peic" width="660" height="252"></canvas>
+    <figcaption>
+      <strong>Figura 2 — Famílias endividadas, com contas em atraso e sem condições de pagar, 2010–2026.</strong>
+      Percentual das famílias entrevistadas, em capitais e Distrito Federal.
+      <span class="fonte">Fonte: CNC/PEIC, série mensal.</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    A série da PEIC, mais longa em frequência e mais curta em cobertura geográfica, confirma a
+    tendência. O percentual de famílias endividadas subiu de <span data-v="peic-inicio"></span>
+    em <span data-v="peic-inicio-data"></span> para <span data-v="peic-end"></span> em
+    <span data-v="comp-peic"></span>. O movimento mais forte ocorreu a partir de 2020, com
+    a recomposição do consumo financiado e a elevação dos preços de bens duráveis.
+  </p>
+
+  <p>
+    O dado mais relevante, porém, é a <strong>desconexão entre endividamento e atraso</strong>.
+    Entre <span data-v="peic-inicio-data"></span> e <span data-v="comp-peic"></span>, o
+    percentual de endividadas cresceu <span data-v="peic-delta-longa"></span> pontos percentuais,
+    enquanto o de famílias com contas em atraso variou <span data-v="peic-atraso-delta-longa"></span>
+    pontos. A dívida cresceu mais que a inadimplência declarada.
+  </p>
+</section>
+
+<!-- ======================================== 6 SERVIÇO DA DÍVIDA -->
+<section class="secao">
+  <h2><span class="num">6</span>Serviço da dívida e inadimplência</h2>
+
+  <figure class="figura">
+    <canvas id="g-comprometimento" width="660" height="250"></canvas>
+    <figcaption>
+      <strong>Figura 3 — Comprometimento da renda com o serviço da dívida, 2005–2026.</strong>
+      Decomposição entre juros e amortização, em percentual da renda mensal, com ajuste sazonal.
+      <span class="fonte">Fonte: Banco Central do Brasil, SGS 29033, 29034 e 29036.</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    O comprometimento da renda está em <span data-v="bcb-comp"></span>, dos quais
+    <span data-v="bcb-juros"></span> correspondem a juros e <span data-v="bcb-amort"></span>
+    a amortização. A leitura correta é de <strong>fluxo</strong>: não é o estoque da dívida, mas
+    a parcela da renda mensal que sai do orçamento para pagar o serviço. É o indicador mais
+    próximo da experiência cotidiana da família, ainda que calculado sobre a renda agregada.
+  </p>
+
+  <p>
+    A composição importa. Quanto maior a fatia de juros, menor a parcela que efetivamente reduz
+    o saldo devedor. No período recente, a amortização cresceu junto com o comprometimento total,
+    o que indica que a dívida está sendo paga, e não apenas rolada. Essa é uma diferença
+    qualitativa relevante em relação a episódios de comprometimento dominantemente financeiro.
+  </p>
+
+  <figure class="figura">
+    <canvas id="g-inadimplencia" width="660" height="210"></canvas>
+    <figcaption>
+      <strong>Figura 4 — Inadimplência da carteira de crédito de pessoas físicas, 2011–2026.</strong>
+      Saldo com atraso superior a 90 dias como proporção da carteira.
+      <span class="fonte">Fonte: Banco Central do Brasil, SGS 21084.</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    A inadimplência da carteira está em <span data-v="bcb-inad"></span>, abaixo do pico de
+    <span data-v="inad-max"></span> registrado em <span data-v="inad-max-data"></span>. O
+    comportamento é compatível com três fatores que atuam juntos: expansão do crédito com
+    garantia (consignado e imobiliário), melhora do mercado de trabalho e maior peso de
+    modalidades de prazo longo, cuja inadimplência costuma ser menor.
+  </p>
+
+  <p>
+    A leitura não autoriza otimismo automático. A inadimplência é medida sobre o saldo, e não
+    sobre o número de contratos; modalidades com saldo médio baixo, mas alto custo, podem ter
+    peso pequeno no indicador agregado e, ainda assim, pressionar fortemente o orçamento de
+    famílias específicas. Além disso, atrasos inferiores a 90 dias não entram no cálculo.
+  </p>
+</section>
+
+<!-- ==================================================== 7 COMPOSIÇÃO -->
+<section class="secao">
+  <h2><span class="num">7</span>Composição da carteira e tipos de dívida</h2>
+
+  <figure class="figura">
+    <canvas id="g-composicao" width="660" height="292"></canvas>
+    <figcaption>
+      <strong>Figura 5 — Saldo da carteira de crédito de pessoas físicas por modalidade, set/2026.</strong>
+      Participação percentual sobre o total de <span data-v="saldo-total"></span>.
+      <span class="fonte">Fonte: Banco Central do Brasil, SGS 20541 e séries de modalidade.</span>
+    </figcaption>
+  </figure>
+
+  <table class="tabela">
+    <caption>Tabela 3 — Saldo por modalidade de crédito de pessoas físicas</caption>
+    <colgroup><col style="width:54%"><col style="width:22%"><col style="width:24%"></colgroup>
+    <thead>
+      <tr>
+        <th>Modalidade</th>
+        <th class="num">Saldo (R$ bi)</th>
+        <th class="num">Participação</th>
+      </tr>
+    </thead>
+    <tbody data-tabela="modalidades-bcb"></tbody>
+  </table>
+  <p class="nota-tabela">
+    As modalidades destacadas não se sobrepõem; “demais” é o resíduo até o total da carteira.
+    Participação no estoque não mede risco nem custo do crédito.
+  </p>
+
+  <p>
+    O financiamento imobiliário responde por <span data-v="part-imob"></span> do saldo e o
+    consignado por <span data-v="part-consig"></span>; juntos, somam
+    <span data-v="part-imob-consig"></span> da carteira. O cartão de crédito ocupa
+    <span data-v="part-cartao"></span>. São dívidas de naturezas distintas: habitação e
+    consignado têm garantia e desconto em folha, enquanto o cartão é crédito sem garantia,
+    de custo relativo mais alto e prazo curto.
+  </p>
+
+  <figure class="figura">
+    <canvas id="g-tipos" width="660" height="300"></canvas>
+    <figcaption>
+      <strong>Figura 6 — Tipos de dívida declarados pelas famílias endividadas, 2019 e 2026.</strong>
+      Percentual das famílias endividadas que citam cada tipo; a pergunta aceita múltiplas respostas.
+      <span class="fonte">Fonte: DIEESE (2026), com base na PEIC/CNC.</span>
+    </figcaption>
+  </figure>
+
+  <p>
+    A pesquisa de tipos de dívida conta outra história. O cartão de crédito é citado por
+    <span data-v="peic-cartao"></span> das famílias endividadas em 2026, contra
+    <span data-v="peic-cartao-2019"></span> em 2019 — alta de
+    <span data-v="peic-cartao-pp"></span> pontos percentuais. Crédito pessoal e carnês também
+    ganharam citação. Cheque especial e cheque pré-datado perderam espaço.
+  </p>
+
+  <p>
+    Estoque e prevalência medem coisas diferentes, e a divergência é o achado mais interessante
+    desta seção. O cartão responde por <span data-v="part-cartao"></span> do saldo, mas é citado
+    por <span data-v="peic-cartao"></span> das famílias endividadas: é a dívida mais universal e,
+    provavelmente, a mais frequente no orçamento. Já o imobiliário concentra
+    <span data-v="part-imob"></span> do estoque com muito menos famílias. Uma carteira pode ser
+    dominada por dívidas grandes e baratas, enquanto a experiência cotidiana é dominada por
+    dívidas pequenas e caras.
+  </p>
+</section>
+
+<!-- ===================================================== 8 REGIONAL -->
+<section class="secao">
+  <h2><span class="num">8</span>Dimensão regional</h2>
+
+  <figure class="figura">
+    <canvas id="g-regioes" width="660" height="258"></canvas>
+    <figcaption>
+      <strong>Figura 7 — Índice de pressão relativa da dívida por região, 2025.</strong>
+      Brasil = 100; valores acima de 100 indicam maior peso da mesma despesa sobre a renda média local.
+      <span class="fonte">Fonte: IBGE, PNAD Contínua 2025 (SIDRA 7437); índice calculado neste trabalho.</span>
+    </figcaption>
+  </figure>
+
+  <table class="tabela">
+    <caption>Tabela 4 — Renda média, desigualdade e pressão relativa por região</caption>
+    <colgroup><col style="width:20%"><col style="width:15%"><col style="width:15%"><col style="width:16%"><col style="width:15%"><col style="width:19%"></colgroup>
+    <thead>
+      <tr>
+        <th>Região</th>
+        <th class="num">Renda 2019</th>
+        <th class="num">Renda 2025</th>
+        <th class="num">Variação real</th>
+        <th class="num">Gini 2025</th>
+        <th class="num">Pressão</th>
+      </tr>
+    </thead>
+    <tbody data-tabela="regioes"></tbody>
+  </table>
+  <p class="nota-tabela">
+    Renda média mensal real da população residente com rendimento (R$). Gini do rendimento
+    domiciliar per capita. Pressão: 100 × renda Brasil ÷ renda da região; estimativa derivada,
+    não taxa observada de endividamento regional.
+  </p>
+
+  <p>
+    O Nordeste apresenta o maior índice de pressão relativa (<span data-v="pressao-ne"></span>)
+    e o Norte o segundo maior (<span data-v="pressao-n"></span>). No outro extremo, Centro-Oeste
+    (<span data-v="pressao-co"></span>), Sudeste e Sul (<span data-v="pressao-se"></span>) ficam
+    abaixo de 100. A leitura é direta: como a renda média nordestina é de
+    <span data-v="renda-ne"></span> contra <span data-v="renda-br"></span> no país, a mesma
+    prestação consome proporção bem maior do orçamento.
+  </p>
+
+  <p>
+    O índice não diz que famílias nordestinas se endividam mais — essa afirmação exigiria dados
+    regionais de estoque de crédito, que o painel não possui. Ele diz algo mais modesto e ainda
+    assim relevante: <strong>a desigualdade de renda amplifica o efeito de uma dívida de mesmo
+    valor</strong>. Políticas de renegociação e de educação financeira que ignorem essa assimetria
+    tendem a tratar como iguais situações materialmente desiguais.
+  </p>
+
+  <p>
+    A desigualdade interna também importa. O Gini do Nordeste (<span data-v="gini-ne"></span>)
+    é próximo ao nacional (<span data-v="gini-br"></span>), mas a média regional esconde
+    distribuições muito distintas entre capitais e interior. A PNAD Contínua permite desagregar
+    por unidade da federação e por faixa de renda; esse aprofundamento é o próximo passo natural
+    da análise.
+  </p>
+</section>
+
+<!-- ======================================================= 9 LEITURA -->
+<section class="secao">
+  <h2><span class="num">9</span>Leitura econômica</h2>
+
+  <p class="lide">
+    Os pontos a seguir resumem o que os dados permitem afirmar, com a fonte de cada um.
+  </p>
+
+  <div class="cartoes" id="insights"></div>
+</section>
+
+<!-- =================================================== 10 CONCLUSÕES -->
+<section class="secao secao--quebra">
+  <h2><span class="num">10</span>Conclusões</h2>
+
+  <ol class="lista-conclusoes" id="conclusoes"></ol>
+
+  <p>
+    Tomados em conjunto, os indicadores descrevem um endividamento <strong>alto, porém
+    organizado</strong>: a dívida cresceu mais que a inadimplência, o comprometimento se
+    manteve em patamar estável e a composição se deslocou para modalidades com garantia.
+    Isso não elimina o risco. A margem de renda livre encolheu, e a dependência de crédito
+    caro — cartão e crédito pessoal — cresceu justamente entre as famílias que mais citam
+    esse tipo de dívida.
+  </p>
+
+  <p>
+    Do ponto de vista da administração pública e da gestão privada, o diagnóstico sugere
+    prioridade para três frentes: transparência de custo efetivo total nas modalidades sem
+    garantia, portabilidade e renegociação com regras claras, e política de crédito que
+    considere a renda média local, não apenas a nacional. Nenhuma delas depende de prever
+    a trajetória futura da dívida; dependem de reconhecer o ponto de partida.
+  </p>
+
+  <div class="assinatura">
+    <strong>Richard Castro</strong>
+    Graduando em Administração — UFMA<br>
+    São Luís, novembro de 2026
+  </div>
+</section>
+
+<!-- ==================================================== 11 LIMITAÇÕES -->
+<section class="secao secao--quebra">
+  <h2><span class="num">11</span>Limitações</h2>
+
+  <ul class="lista-limites" id="limites"></ul>
+
+  <p>
+    As limitações não invalidam o diagnóstico, mas delimitam o alcance das afirmações.
+    O relatório descreve o que as fontes medem, no recorte que elas cobrem, com a data
+    de referência declarada. Quando a evidência não permite concluir, o texto diz isso
+    em vez de preencher a lacuna com estimativa.
+  </p>
+</section>
+
+<!-- =================================================== REFERÊNCIAS -->
+<section class="secao secao--quebra">
+  <h2>Referências</h2>
+
+  <ul class="referencias">
+    <li>
+      <span class="fonte-nome">BANCO CENTRAL DO BRASIL.</span>
+      <em>Sistema Gerenciador de Séries Temporais (SGS).</em>
+      Séries 29033, 29034, 29036, 29037, 29038, 21084, 20541, 20573 a 20612.
+      Disponível em: https://www.bcb.gov.br/estatisticas/sgs. Acesso em: nov. 2026.
+    </li>
+    <li>
+      <span class="fonte-nome">CONFEDERAÇÃO NACIONAL DO COMÉRCIO DE BENS, SERVIÇOS E TURISMO (CNC).</span>
+      <em>Pesquisa de Endividamento e Inadimplência do Consumidor (PEIC).</em>
+      Série mensal de jan/2010 a set/2026. Disponível em: https://www.cnc.org.br. Acesso em: nov. 2026.
+    </li>
+    <li>
+      <span class="fonte-nome">DEPARTAMENTO INTERSINDICAL DE ESTATÍSTICA E ESTUDOS SOCIOECONÔMICOS (DIEESE).</span>
+      <em>Síntese Especial n. 23 — endividamento das famílias.</em>
+      2026. Disponível em: https://www.dieese.org.br/sinteseespecial/2026/sinteseEspecial23.pdf.
+      Acesso em: nov. 2026.
+    </li>
+    <li>
+      <span class="fonte-nome">INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE).</span>
+      <em>Pesquisa Nacional por Amostra de Domicílios Contínua — rendimento de todas as fontes.</em>
+      Tabelas SIDRA 7437 (rendimento médio mensal real) e 7435 (índice de Gini), 2025.
+      Disponível em: https://sidra.ibge.gov.br. Acesso em: nov. 2026.
+    </li>
+    <li>
+      <span class="fonte-nome">INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE).</span>
+      <em>Sistema IBGE de Recuperação Automática (SIDRA).</em>
+      API de valores agregados, tabelas 7435 e 7437. Disponível em:
+      https://servicodados.ibge.gov.br/api/docs/agregados. Acesso em: nov. 2026.
+    </li>
+  </ul>
+
+  <div class="ficha">
+    <strong>Nota sobre uso de fontes.</strong>
+    As três bases medem objetos distintos: o BCB mede a carteira do Sistema Financeiro Nacional;
+    a PEIC mede a percepção declarada das famílias em capitais; o IBGE mede renda e desigualdade.
+    Nenhum número deste relatório combina as três em um único índice. A única construção própria
+    é o índice de pressão relativa, que usa exclusivamente dados de renda do IBGE e está
+    identificado como derivado em todas as ocorrências.
+  </div>
+</section>
+
+<!-- ========================================================= ANEXO A -->
+<section class="secao secao--quebra anexo">
+  <h2><span class="num">A</span>Série anual da PEIC</h2>
+
+  <p>
+    Valores de dezembro de cada ano — ou do último mês disponível —, em percentual das
+    famílias entrevistadas.
+  </p>
+
+  <table class="tabela tabela--compacta">
+    <colgroup><col style="width:14%"><col style="width:22%"><col style="width:22%"><col style="width:21%"><col style="width:21%"></colgroup>
+    <thead>
+      <tr>
+        <th>Ano</th>
+        <th class="num">Endividadas</th>
+        <th class="num">Com atraso</th>
+        <th class="num">Sem condições</th>
+        <th class="num">Comprometimento</th>
+      </tr>
+    </thead>
+    <tbody data-tabela="peic-anual"></tbody>
+  </table>
+  <p class="nota-tabela">
+    Fonte: CNC/PEIC. A série completa, com os <span data-v="n-peic"></span>, está no
+    arquivo <em>dados/processados/peic.csv</em> do projeto.
+  </p>
+</section>
+
+<!-- ========================================================= ANEXO B -->
+<section class="secao secao--quebra anexo">
+  <h2><span class="num">B</span>Reprodução e validação</h2>
+
+  <p>
+    O projeto é reproduzível: um script baixa as séries das APIs oficiais, normaliza os dados
+    e gera o arquivo consumido pelo painel e por este relatório. Um segundo script executa as
+    verificações de integridade.
+  </p>
+
+  <div class="codigo"># 1. baixar e normalizar os dados oficiais
+powershell -ExecutionPolicy Bypass -File scripts\atualizar-dados.ps1
+
+# 2. validar integridade (32 verificações)
+powershell -ExecutionPolicy Bypass -File scripts\validar-dados.ps1
+
+# 3. gerar este PDF (requer Microsoft Edge)
+msedge --headless --disable-gpu --no-pdf-header-footer ^
+       --print-to-pdf="Relatorio-Endividamento-Familiar.pdf" ^
+       "http://localhost:8080/relatorio/relatorio.html"</div>
+
+  <h3>Resultado da validação</h3>
+
+  <p>
+    As <span data-v="n-checagens"></span> verificações cobrem cobertura temporal, ordenação,
+    duplicidade, lacunas, unidades, valores publicados de referência e a identidade contábil
+    do comprometimento. Todas passaram na última execução, registrada em
+    <em>docs/validacao-dados.md</em>.
+  </p>
+
+  <table class="tabela tabela--compacta">
+    <caption>Tabela B1 — Blocos de verificação</caption>
+    <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+    <thead>
+      <tr>
+        <th>Bloco</th>
+        <th>O que verifica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>BCB · estrutura</td><td>Presença das séries, ordem cronológica, ausência de duplicidade e de lacunas</td></tr>
+      <tr><td>BCB · valores</td><td>Conferência de pontos publicados e identidade juros + amortização = total</td></tr>
+      <tr><td>PEIC · estrutura</td><td>Cobertura de 2010 a 2026, sequência mensal contínua, campos obrigatórios</td></tr>
+      <tr><td>PEIC · valores</td><td>Conferência de dezembros publicados entre 2015 e 2023</td></tr>
+      <tr><td>IBGE · estrutura</td><td>Cinco regiões presentes, ano de referência e unidade</td></tr>
+      <tr><td>Derivados</td><td>Índice de pressão relativa, participações de modalidade e totais</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ficha">
+    <strong>Arquivos do projeto.</strong>
+    <em>index.html</em> (painel interativo), <em>dados/processados/dados.json</em> (base normalizada),
+    <em>dados/processados/peic.csv</em> e <em>bcb-series.csv</em> (séries em formato aberto),
+    <em>docs/FONTES.md</em> e <em>docs/METODOLOGIA.md</em> (documentação),
+    <em>scripts/</em> (coleta, validação e servidor local).
+  </div>
+</section>
+
+<script src="../assets/vendor/chart.umd.min.js"></script>
+<script src="../assets/js/dados.js"></script>
+<script src="../assets/js/formatadores.js"></script>
+<script src="../assets/js/analise.js"></script>
+<script src="relatorio.js"></script>
+</body>
+</html>
