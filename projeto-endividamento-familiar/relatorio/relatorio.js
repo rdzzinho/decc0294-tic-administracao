@@ -110,6 +110,11 @@
   preencher("bcb-amort", pctV(valor(bcb.amort), 2));
   preencher("peic-atraso", pctV(peic.atraso));
 
+  /* rótulos dos números de destaque da capa */
+  preencher("capa-peic-mes", "das famílias · " + F.ymToLabel(peic.mes));
+  preencher("capa-end-mes", "pessoas físicas · " + data(ultimo(bcb.end).data));
+  preencher("capa-comp-mes", "serviço da dívida · " + data(ultimo(bcb.comp).data));
+
   preencher("t-peic-end", pctV(peic.endividadas));
   preencher("t-peic-end-12", pctV(peic12.endividadas));
   preencher("t-peic-end-var", pp(peic.endividadas - peic12.endividadas));
@@ -196,7 +201,7 @@
           '<td class="num">' + pctV(part) + "</td></tr>");
       });
     corpoMods.insertAdjacentHTML("beforeend",
-      '<tr><td><strong>Total</strong></td><td class="num"><strong>' +
+      '<tr class="total"><td><strong>Total</strong></td><td class="num"><strong>' +
       F.num(totalSaldo / 1000, 1) + '</strong></td><td class="num"><strong>100,0%</strong></td></tr>');
   }
 
@@ -215,7 +220,7 @@
           '<td class="num">' + F.num((renda.nacional / r.renda2025) * 100, 1) + "</td></tr>");
       });
     corpoReg.insertAdjacentHTML("beforeend",
-      '<tr><td><strong>Brasil</strong></td><td class="num">—' +
+      '<tr class="total"><td><strong>Brasil</strong></td><td class="num">—' +
       '</td><td class="num"><strong>' + F.brl(renda.nacional, 0) +
       '</strong></td><td class="num">—</td><td class="num"><strong>' + F.num(gini.nacional, 3) +
       '</strong></td><td class="num"><strong>100,0</strong></td></tr>');
@@ -255,11 +260,15 @@
   if (alvoInsights) {
     alvoInsights.innerHTML = insights.map(function (i) {
       return '<article class="cartao cartao--' + i.tom + '">' +
-        '<span class="cartao__tag">' + i.tag + "</span>" +
-        "<h3>" + i.titulo + "</h3>" +
-        '<p class="cartao__dado"><strong>' + i.valor + "</strong>" + i.valorNota + "</p>" +
-        '<p class="cartao__texto">' + i.texto + "</p>" +
-        '<p class="cartao__fonte">' + i.fonte + "</p></article>";
+        '<div class="cartao__valor">' +
+          '<span class="cartao__tag">' + i.tag + "</span>" +
+          '<p class="cartao__dado"><strong>' + i.valor + "</strong>" + i.valorNota + "</p>" +
+        "</div>" +
+        '<div class="cartao__corpo">' +
+          "<h3>" + i.titulo + "</h3>" +
+          '<p class="cartao__texto">' + i.texto + "</p>" +
+          '<p class="cartao__fonte">' + i.fonte + "</p>" +
+        "</div></article>";
     }).join("");
   }
 
@@ -277,19 +286,59 @@
   var COR = {
     vinho: "#8D0333",
     vinhoClaro: "#B3245A",
+    vinhoEscuro: "#6B0226",
     teal: "#0AB0AB",
+    tealClaro: "#61D6D3",
     dourado: "#D4B277",
+    ouro: "#B8860B",
     amarelo: "#FEC84D",
     cinza: "#9A9A9A",
-    grade: "#E8E8E8",
+    grade: "#ECE7EA",
     texto: "#1A1A1A"
   };
 
   Chart.defaults.font.family = '"Segoe UI", Arial, sans-serif';
   Chart.defaults.font.size = 11;
-  Chart.defaults.color = "#4A4A4A";
+  Chart.defaults.color = "#3D3D3D";
   Chart.defaults.animation = false;
   Chart.defaults.devicePixelRatio = 2;
+
+  function gradiente(c, corTopo, corBase) {
+    var ctx = c.getContext("2d");
+    var g = ctx.createLinearGradient(0, 0, 0, c.height);
+    g.addColorStop(0, corTopo);
+    g.addColorStop(1, corBase);
+    return g;
+  }
+
+  function legenda() {
+    return {
+      position: "bottom",
+      labels: {
+        boxWidth: 15,
+        boxHeight: 4,
+        padding: 14,
+        font: { size: 10.5 },
+        /* usa a cor do traço (linhas) ou do preenchimento (barras) na amostra */
+        generateLabels: function (chart) {
+          return chart.data.datasets.map(function (ds, i) {
+            var cor = ds.borderColor;
+            if (!cor || typeof cor !== "string") cor = ds.backgroundColor;
+            if (!cor || typeof cor !== "string") cor = "#8D0333";
+            return {
+              text: ds.label,
+              fillStyle: cor,
+              strokeStyle: cor,
+              lineWidth: 0,
+              hidden: !chart.isDatasetVisible(i),
+              datasetIndex: i
+            };
+          });
+        }
+      },
+      onClick: function () {}
+    };
+  }
 
   function preparar(id, altura) {
     var c = document.getElementById(id);
@@ -349,8 +398,8 @@
             label: "Endividamento total",
             data: bcb.end.serie.map(function (p) { return p.valor; }),
             borderColor: COR.vinho,
-            backgroundColor: "rgba(141,3,51,0.06)",
-            borderWidth: 2,
+            backgroundColor: gradiente(c, "rgba(141,3,51,0.34)", "rgba(141,3,51,0.02)"),
+            borderWidth: 2.6,
             pointRadius: 0,
             fill: true,
             tension: 0.25
@@ -359,7 +408,7 @@
             label: "Sem crédito habitacional",
             data: bcb.exHab.serie.map(function (p) { return p.valor; }),
             borderColor: COR.teal,
-            borderWidth: 1.7,
+            borderWidth: 2,
             pointRadius: 0,
             borderDash: [5, 3],
             tension: 0.25
@@ -371,7 +420,7 @@
         maintainAspectRatio: false,
         layout: { padding: { top: 4, right: 6 } },
         plugins: {
-          legend: { position: "bottom", labels: { boxWidth: 12, boxHeight: 2, padding: 12, usePointStyle: false } },
+          legend: legenda(),
           tooltip: { enabled: false }
         },
         scales: { x: eixoAno(rot), y: eixoY("% da renda em 12 meses") }
@@ -393,23 +442,25 @@
             label: "Famílias endividadas",
             data: seriePeic.map(function (p) { return p.endividadas; }),
             borderColor: COR.vinho,
-            borderWidth: 2,
+            backgroundColor: gradiente(c, "rgba(141,3,51,0.22)", "rgba(141,3,51,0.01)"),
+            borderWidth: 2.4,
             pointRadius: 0,
+            fill: true,
             tension: 0.25
           },
           {
             label: "Com contas em atraso",
             data: seriePeic.map(function (p) { return p.atraso; }),
             borderColor: COR.dourado,
-            borderWidth: 1.8,
+            borderWidth: 2,
             pointRadius: 0,
             tension: 0.25
           },
           {
             label: "Sem condições de pagar",
             data: seriePeic.map(function (p) { return p.sem_condicoes; }),
-            borderColor: COR.cinza,
-            borderWidth: 1.5,
+            borderColor: COR.teal,
+            borderWidth: 2,
             pointRadius: 0,
             borderDash: [4, 3],
             tension: 0.25
@@ -421,7 +472,7 @@
         maintainAspectRatio: false,
         layout: { padding: { top: 4, right: 6 } },
         plugins: {
-          legend: { position: "bottom", labels: { boxWidth: 12, boxHeight: 2, padding: 12 } },
+          legend: legenda(),
           tooltip: { enabled: false }
         },
         scales: { x: eixoMesAno(rot), y: eixoY("% das famílias") }
@@ -440,9 +491,9 @@
       data: {
         labels: rot,
         datasets: [
-          { label: "Comprometimento total", data: serie(bcb.comp), borderColor: COR.vinho, borderWidth: 2, pointRadius: 0, tension: 0.25 },
-          { label: "Juros", data: serie(bcb.juros), borderColor: COR.dourado, borderWidth: 1.7, pointRadius: 0, tension: 0.25 },
-          { label: "Amortização", data: serie(bcb.amort), borderColor: COR.teal, borderWidth: 1.7, pointRadius: 0, tension: 0.25 }
+          { label: "Comprometimento total", data: serie(bcb.comp), borderColor: COR.vinho, borderWidth: 2.6, pointRadius: 0, tension: 0.25 },
+          { label: "Juros", data: serie(bcb.juros), borderColor: COR.dourado, borderWidth: 2.1, pointRadius: 0, tension: 0.25 },
+          { label: "Amortização", data: serie(bcb.amort), borderColor: COR.teal, borderWidth: 2.1, pointRadius: 0, tension: 0.25 }
         ]
       },
       options: {
@@ -450,7 +501,7 @@
         maintainAspectRatio: false,
         layout: { padding: { top: 4, right: 6 } },
         plugins: {
-          legend: { position: "bottom", labels: { boxWidth: 12, boxHeight: 2, padding: 12 } },
+          legend: legenda(),
           tooltip: { enabled: false }
         },
         scales: { x: eixoAno(rot), y: eixoY("% da renda mensal") }
@@ -471,8 +522,8 @@
           label: "Inadimplência PF",
           data: bcb.inad.serie.map(function (p) { return p.valor; }),
           borderColor: COR.vinho,
-          backgroundColor: "rgba(141,3,51,0.07)",
-          borderWidth: 1.9,
+          backgroundColor: gradiente(c, "rgba(141,3,51,0.30)", "rgba(141,3,51,0.02)"),
+          borderWidth: 2.4,
           pointRadius: 0,
           fill: true,
           tension: 0.25
@@ -493,10 +544,31 @@
     var c = preparar("g-composicao", 292);
     if (!c) return;
     var ordem = ["imobiliario", "demais", "consignado", "cartao", "veiculos", "creditoPessoal", "chequeEspecial"];
-    var cores = [COR.vinho, "#B9AFA6", COR.teal, COR.dourado, "#7E5A6B", "#C9B79A", "#D6D2CE"];
+    var cores = [COR.vinho, "#C7B2A2", COR.teal, COR.amarelo, COR.vinhoClaro, COR.tealClaro, "#E3DCD7"];
     var rotulos = ordem.map(function (k) {
       return nomesModalidade[k] + " · " + pctV((valor(mods[k]) / totalSaldo) * 100);
     });
+
+    var centro = {
+      id: "centro",
+      afterDraw: function (chart) {
+        var area = chart.chartArea;
+        if (!area) return;
+        var ctx = chart.ctx;
+        var cx = (area.left + area.right) / 2;
+        var cy = (area.top + area.bottom) / 2;
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#8D0333";
+        ctx.font = '700 15px "Segoe UI", Arial, sans-serif';
+        ctx.fillText("R$ " + F.num(totalSaldo / 1e6, 2), cx, cy - 2);
+        ctx.fillStyle = "#6A6A6A";
+        ctx.font = '10px "Segoe UI", Arial, sans-serif';
+        ctx.fillText("trilhões em set/2026", cx, cy + 13);
+        ctx.restore();
+      }
+    };
+
     new Chart(c, {
       type: "doughnut",
       data: {
@@ -505,13 +577,13 @@
           data: ordem.map(function (k) { return valor(mods[k]); }),
           backgroundColor: cores,
           borderColor: "#FFFFFF",
-          borderWidth: 2
+          borderWidth: 2.4
         }]
       },
       options: {
         responsive: false,
         maintainAspectRatio: false,
-        cutout: "58%",
+        cutout: "56%",
         layout: { padding: 0 },
         plugins: {
           legend: {
@@ -521,7 +593,8 @@
           },
           tooltip: { enabled: false }
         }
-      }
+      },
+      plugins: [centro]
     });
   })();
 
@@ -538,16 +611,16 @@
           {
             label: "2019",
             data: itens.map(function (i) { return i.pct2019; }),
-            backgroundColor: "#D8D2CC",
-            borderRadius: 2,
-            barPercentage: 0.82
+            backgroundColor: "#A9DEDC",
+            borderRadius: 3,
+            barPercentage: 0.8
           },
           {
             label: "2026",
             data: itens.map(function (i) { return i.pct2026; }),
             backgroundColor: COR.vinho,
-            borderRadius: 2,
-            barPercentage: 0.82
+            borderRadius: 3,
+            barPercentage: 0.8
           }
         ]
       },
@@ -557,7 +630,7 @@
         maintainAspectRatio: false,
         layout: { padding: { right: 18 } },
         plugins: {
-          legend: { position: "bottom", labels: { boxWidth: 12, boxHeight: 10, padding: 12 } },
+          legend: legenda(),
           tooltip: { enabled: false }
         },
         scales: {
@@ -584,7 +657,11 @@
     if (!c) return;
     var regioes = ["Nordeste", "Norte", "Sudeste", "Sul", "Centro-Oeste"];
     var indices = regioes.map(pressao);
-    var cores = indices.map(function (v) { return v >= 100 ? COR.vinho : COR.teal; });
+    var cores = indices.map(function (v) {
+      return v >= 100
+        ? gradiente(c, "#A50B3F", "#8D0333")
+        : gradiente(c, "#35C6C2", "#0AB0AB");
+    });
 
     var linhaBrasil = {
       id: "linhaBrasil",
@@ -594,16 +671,16 @@
         var y = chart.scales.y.getPixelForValue(100);
         var ctx = chart.ctx;
         ctx.save();
-        ctx.strokeStyle = "#6A6A6A";
+        ctx.strokeStyle = "#6B6B6B";
         ctx.setLineDash([5, 4]);
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(area.left, y);
         ctx.lineTo(area.right, y);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = "#6A6A6A";
-        ctx.font = '10px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = "#6B6B6B";
+        ctx.font = '600 10px "Segoe UI", Arial, sans-serif';
         ctx.textAlign = "right";
         ctx.fillText("Brasil = 100", area.right - 2, y - 5);
         ctx.restore();

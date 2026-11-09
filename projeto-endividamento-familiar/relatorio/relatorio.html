@@ -27,6 +27,30 @@
     do Banco Central do Brasil, do IBGE e da CNC/PEIC — 2010 a 2026.
   </p>
 
+  <dl class="capa__stats">
+    <div>
+      <dt>Famílias endividadas</dt>
+      <dd>
+        <span class="valor" data-v="peic-end"></span>
+        <span class="rotulo" data-v="capa-peic-mes"></span>
+      </dd>
+    </div>
+    <div>
+      <dt>Dívida sobre a renda anual</dt>
+      <dd>
+        <span class="valor" data-v="bcb-end"></span>
+        <span class="rotulo" data-v="capa-end-mes"></span>
+      </dd>
+    </div>
+    <div>
+      <dt>Comprometimento da renda</dt>
+      <dd>
+        <span class="valor" data-v="bcb-comp"></span>
+        <span class="rotulo" data-v="capa-comp-mes"></span>
+      </dd>
+    </div>
+  </dl>
+
   <div class="capa__rodape">
     <div>
       <dl>
@@ -70,7 +94,7 @@
     <li><span>11</span><span>Limitações</span></li>
     <li><span>—</span><span>Referências</span></li>
     <li><span>A</span><span>Série anual da PEIC</span></li>
-    <li><span>B</span><span>Reprodução e validação</span></li>
+    <li><span>B</span><span>Reprodução</span></li>
   </ol>
 
   <div class="ficha">
@@ -120,7 +144,7 @@
 </section>
 
 <!-- ======================================================== 2 OBJETIVO -->
-<section class="secao secao--continua">
+<section class="secao secao--respiro">
   <h2><span class="num">2</span>Objetivo e perguntas de análise</h2>
 
   <p>
@@ -148,7 +172,7 @@
 </section>
 
 <!-- ========================================================= 3 FONTES -->
-<section class="secao">
+<section class="secao secao--quebra">
   <h2><span class="num">3</span>Fontes, séries e método</h2>
 
   <p>
@@ -196,8 +220,28 @@
     ordem cronológica, ausência de lacunas e de duplicidades, coerência de unidades, conferência
     de valores publicados e identidade contábil entre as séries de comprometimento. A identidade
     <em>juros + amortização = comprometimento total</em> foi testada em todos os meses e se mantém
-    dentro da tolerância de arredondamento.
+    dentro da tolerância de arredondamento. A Tabela 2 detalha o que cada bloco verifica; todas
+    passaram na última execução, registrada em <em>docs/validacao-dados.md</em>.
   </p>
+
+  <table class="tabela tabela--compacta">
+    <caption>Tabela 2 — Blocos de verificação automática</caption>
+    <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+    <thead>
+      <tr>
+        <th>Bloco</th>
+        <th>O que verifica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>BCB · estrutura</td><td>Presença das séries, ordem cronológica, ausência de duplicidade e de lacunas</td></tr>
+      <tr><td>BCB · valores</td><td>Conferência de pontos publicados e identidade juros + amortização = total</td></tr>
+      <tr><td>PEIC · estrutura</td><td>Cobertura de 2010 a 2026, sequência mensal contínua, campos obrigatórios</td></tr>
+      <tr><td>PEIC · valores</td><td>Conferência de dezembros publicados entre 2015 e 2023</td></tr>
+      <tr><td>IBGE · estrutura</td><td>Cinco regiões presentes, ano de referência e unidade</td></tr>
+      <tr><td>Derivados</td><td>Índice de pressão relativa, participações de modalidade e totais</td></tr>
+    </tbody>
+  </table>
 
   <p>
     O único indicador construído neste trabalho é o <strong>índice de pressão relativa</strong>,
@@ -234,7 +278,7 @@
         <span class="rotulo">parcela da renda mensal comprometida com o serviço da dívida</span>
       </dd>
     </dl>
-    <dl class="destaque destaque--teal">
+    <dl class="destaque destaque--gradiente">
       <dt>Inadimplência da carteira PF</dt>
       <dd>
         <span class="valor" data-v="bcb-inad"></span>
@@ -244,7 +288,7 @@
   </div>
 
   <table class="tabela">
-    <caption>Tabela 2 — Indicadores selecionados e variação em doze meses</caption>
+    <caption>Tabela 3 — Indicadores selecionados e variação em doze meses</caption>
     <colgroup><col style="width:37%"><col style="width:12%"><col style="width:15%"><col style="width:14%"><col style="width:22%"></colgroup>
     <thead>
       <tr>
@@ -345,7 +389,7 @@
 </section>
 
 <!-- ======================================== 6 SERVIÇO DA DÍVIDA -->
-<section class="secao">
+<section class="secao secao--respiro">
   <h2><span class="num">6</span>Serviço da dívida e inadimplência</h2>
 
   <figure class="figura">
@@ -398,7 +442,7 @@
 </section>
 
 <!-- ==================================================== 7 COMPOSIÇÃO -->
-<section class="secao">
+<section class="secao secao--respiro">
   <h2><span class="num">7</span>Composição da carteira e tipos de dívida</h2>
 
   <figure class="figura">
@@ -411,7 +455,7 @@
   </figure>
 
   <table class="tabela">
-    <caption>Tabela 3 — Saldo por modalidade de crédito de pessoas físicas</caption>
+    <caption>Tabela 4 — Saldo por modalidade de crédito de pessoas físicas</caption>
     <colgroup><col style="width:54%"><col style="width:22%"><col style="width:24%"></colgroup>
     <thead>
       <tr>
@@ -465,7 +509,7 @@
 </section>
 
 <!-- ===================================================== 8 REGIONAL -->
-<section class="secao">
+<section class="secao secao--respiro">
   <h2><span class="num">8</span>Dimensão regional</h2>
 
   <figure class="figura">
@@ -478,7 +522,7 @@
   </figure>
 
   <table class="tabela">
-    <caption>Tabela 4 — Renda média, desigualdade e pressão relativa por região</caption>
+    <caption>Tabela 5 — Renda média, desigualdade e pressão relativa por região</caption>
     <colgroup><col style="width:20%"><col style="width:15%"><col style="width:15%"><col style="width:16%"><col style="width:15%"><col style="width:19%"></colgroup>
     <thead>
       <tr>
@@ -525,7 +569,7 @@
 </section>
 
 <!-- ======================================================= 9 LEITURA -->
-<section class="secao">
+<section class="secao secao--respiro">
   <h2><span class="num">9</span>Leitura econômica</h2>
 
   <p class="lide">
@@ -536,7 +580,7 @@
 </section>
 
 <!-- =================================================== 10 CONCLUSÕES -->
-<section class="secao secao--quebra">
+<section class="secao secao--respiro">
   <h2><span class="num">10</span>Conclusões</h2>
 
   <ol class="lista-conclusoes" id="conclusoes"></ol>
@@ -558,15 +602,10 @@
     a trajetória futura da dívida; dependem de reconhecer o ponto de partida.
   </p>
 
-  <div class="assinatura">
-    <strong>Richard Castro</strong>
-    Graduando em Administração — UFMA<br>
-    São Luís, novembro de 2026
-  </div>
 </section>
 
 <!-- ==================================================== 11 LIMITAÇÕES -->
-<section class="secao secao--quebra">
+<section class="secao secao--respiro">
   <h2><span class="num">11</span>Limitações</h2>
 
   <ul class="lista-limites" id="limites"></ul>
@@ -577,6 +616,12 @@
     de referência declarada. Quando a evidência não permite concluir, o texto diz isso
     em vez de preencher a lacuna com estimativa.
   </p>
+
+  <div class="assinatura">
+    <strong>Richard Castro</strong>
+    Graduando em Administração — UFMA<br>
+    São Luís, novembro de 2026
+  </div>
 </section>
 
 <!-- =================================================== REFERÊNCIAS -->
@@ -623,6 +668,15 @@
     é o índice de pressão relativa, que usa exclusivamente dados de renda do IBGE e está
     identificado como derivado em todas as ocorrências.
   </div>
+
+  <div class="citacao">
+    <p class="citacao__rotulo">Como citar este relatório</p>
+    <p class="citacao__texto">
+      CASTRO, Richard. <strong>Endividamento das famílias brasileiras</strong>: indicadores,
+      trajetória e desigualdades regionais (2010–2026). Relatório de análise de dados — DECC0294,
+      Curso de Administração, Universidade Federal do Maranhão. São Luís, 2026.
+    </p>
+  </div>
 </section>
 
 <!-- ========================================================= ANEXO A -->
@@ -654,13 +708,13 @@
 </section>
 
 <!-- ========================================================= ANEXO B -->
-<section class="secao secao--quebra anexo">
-  <h2><span class="num">B</span>Reprodução e validação</h2>
+<section class="secao anexo">
+  <h2><span class="num">B</span>Reprodução</h2>
 
   <p>
-    O projeto é reproduzível: um script baixa as séries das APIs oficiais, normaliza os dados
-    e gera o arquivo consumido pelo painel e por este relatório. Um segundo script executa as
-    verificações de integridade.
+    O projeto é reproduzível: um script baixa as séries das APIs oficiais, normaliza os dados e
+    gera o arquivo consumido pelo painel e por este relatório. Um segundo script executa as
+    verificações descritas na seção 3.
   </p>
 
   <div class="codigo"># 1. baixar e normalizar os dados oficiais
@@ -674,40 +728,11 @@ msedge --headless --disable-gpu --no-pdf-header-footer ^
        --print-to-pdf="Relatorio-Endividamento-Familiar.pdf" ^
        "http://localhost:8080/relatorio/relatorio.html"</div>
 
-  <h3>Resultado da validação</h3>
-
-  <p>
-    As <span data-v="n-checagens"></span> verificações cobrem cobertura temporal, ordenação,
-    duplicidade, lacunas, unidades, valores publicados de referência e a identidade contábil
-    do comprometimento. Todas passaram na última execução, registrada em
-    <em>docs/validacao-dados.md</em>.
-  </p>
-
-  <table class="tabela tabela--compacta">
-    <caption>Tabela B1 — Blocos de verificação</caption>
-    <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
-    <thead>
-      <tr>
-        <th>Bloco</th>
-        <th>O que verifica</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>BCB · estrutura</td><td>Presença das séries, ordem cronológica, ausência de duplicidade e de lacunas</td></tr>
-      <tr><td>BCB · valores</td><td>Conferência de pontos publicados e identidade juros + amortização = total</td></tr>
-      <tr><td>PEIC · estrutura</td><td>Cobertura de 2010 a 2026, sequência mensal contínua, campos obrigatórios</td></tr>
-      <tr><td>PEIC · valores</td><td>Conferência de dezembros publicados entre 2015 e 2023</td></tr>
-      <tr><td>IBGE · estrutura</td><td>Cinco regiões presentes, ano de referência e unidade</td></tr>
-      <tr><td>Derivados</td><td>Índice de pressão relativa, participações de modalidade e totais</td></tr>
-    </tbody>
-  </table>
-
   <div class="ficha">
     <strong>Arquivos do projeto.</strong>
     <em>index.html</em> (painel interativo), <em>dados/processados/dados.json</em> (base normalizada),
-    <em>dados/processados/peic.csv</em> e <em>bcb-series.csv</em> (séries em formato aberto),
-    <em>docs/FONTES.md</em> e <em>docs/METODOLOGIA.md</em> (documentação),
-    <em>scripts/</em> (coleta, validação e servidor local).
+    <em>peic.csv</em> e <em>bcb-series.csv</em> (séries abertas), <em>docs/</em> (fontes e metodologia)
+    e <em>scripts/</em> (coleta, validação e servidor local).
   </div>
 </section>
 

@@ -1,25 +1,30 @@
 /* =====================================================================
    relatorio.css — folha de estilo do relatório em PDF
-   Formato A4, tipografia serifada para leitura impressa, identidade UFMA.
+   Formato A4, identidade UFMA com blocos de cor (vinho, dourado, teal).
    ===================================================================== */
 
 :root {
   --vinho: #8D0333;
   --vinho-escuro: #6B0226;
+  --vinho-fundo: #4E0119;
+  --vinho-claro: #B3235A;
   --dourado: #D4B277;
+  --ouro: #B8860B;
   --teal: #0AB0AB;
+  --teal-escuro: #077A77;
   --amarelo: #FEC84D;
   --tinta: #1A1A1A;
-  --cinza: #565656;
+  --grafite: #2B2B2B;
+  --cinza: #4F4F4F;
   --cinza-claro: #7A7A7A;
-  --linha: #D9D9D9;
-  --card: #F6F5F4;
+  --linha: #E2DDE0;
+  --card: #FBF6F8;
   --papel: #FFFFFF;
 }
 
 @page {
   size: A4;
-  margin: 20mm 18mm 18mm 18mm;
+  margin: 19mm 17mm 16mm;
 }
 
 @page :first {
@@ -32,6 +37,8 @@
 
 html {
   background: #EDEDED;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 body {
@@ -39,11 +46,14 @@ body {
   background: var(--papel);
   color: var(--tinta);
   font-family: Cambria, Georgia, "Times New Roman", serif;
-  font-size: 10.6pt;
-  line-height: 1.58;
+  font-size: 10.4pt;
+  line-height: 1.56;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
+
+/* (faixa fixa por página foi removida: o Chrome repete elementos
+   position:fixed fora do lugar no PDF) */
 
 p {
   margin: 0 0 0.62em;
@@ -58,20 +68,61 @@ h1, h2, h3, h4 {
   page-break-after: avoid;
 }
 
+/* --------------------------------------------------------- títulos de seção */
 h2 {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
   font-size: 15pt;
   font-weight: 700;
   letter-spacing: -0.01em;
-  margin: 0 0 0.55em;
-  padding-bottom: 0.28em;
-  border-bottom: 1.6pt solid var(--dourado);
+  margin: 0 0 4mm;
+  padding: 2.6mm 3.4mm;
+  border-left: 4.4pt solid var(--vinho);
+  border-bottom: 1.2pt solid var(--dourado);
+  background: linear-gradient(
+    90deg,
+    rgba(141, 3, 51, 0.11) 0%,
+    rgba(212, 178, 119, 0.12) 62%,
+    rgba(10, 176, 171, 0.07) 100%
+  );
+}
+
+h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8mm;
+  height: 8mm;
+  padding: 0 1.4mm;
+  background: var(--vinho);
+  color: #FFFFFF;
+  border-radius: 1.6mm;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+  flex: 0 0 auto;
 }
 
 h3 {
+  display: flex;
+  align-items: center;
   font-size: 11.4pt;
-  font-weight: 600;
-  margin: 1.05em 0 0.35em;
+  font-weight: 700;
+  margin: 1.15em 0 0.4em;
   color: var(--vinho-escuro);
+}
+
+h3::before {
+  content: "";
+  display: inline-block;
+  width: 2.4mm;
+  height: 2.4mm;
+  margin-right: 2.2mm;
+  background: var(--teal);
+  transform: rotate(45deg);
+  flex: 0 0 auto;
 }
 
 .secao {
@@ -85,38 +136,32 @@ h3 {
   page-break-before: always;
 }
 
-.secao--continua {
-  break-before: auto;
-  page-break-before: auto;
-}
-
-h2 .num {
-  display: inline-block;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 10pt;
-  font-weight: 700;
-  color: var(--dourado);
-  margin-right: 0.45em;
-  letter-spacing: 0.04em;
+/* seções que correm no meio da página, com respiro antes do título */
+.secao--respiro {
+  margin-top: 7mm;
 }
 
 .lide {
-  font-size: 11.2pt;
-  color: var(--cinza);
-  line-height: 1.5;
-  margin-bottom: 1em;
+  font-size: 11.4pt;
+  color: var(--vinho-escuro);
+  line-height: 1.48;
+  margin-bottom: 1.1em;
+  padding-left: 3.4mm;
+  border-left: 2.4pt solid var(--dourado);
 }
 
 /* ---------------------------------------------------------------- capa -- */
 .capa {
   height: 297mm;
   width: 210mm;
-  padding: 26mm 24mm 22mm;
+  padding: 22mm 20mm 18mm;
   display: flex;
   flex-direction: column;
+  color: #FFFFFF;
   background:
-    linear-gradient(180deg, rgba(141, 3, 51, 0.035) 0%, rgba(255, 255, 255, 0) 42%),
-    var(--papel);
+    radial-gradient(circle at 88% 12%, rgba(212, 178, 119, 0.22) 0%, rgba(212, 178, 119, 0) 42%),
+    radial-gradient(circle at 6% 92%, rgba(10, 176, 171, 0.20) 0%, rgba(10, 176, 171, 0) 40%),
+    linear-gradient(158deg, #8D0333 0%, #6B0226 52%, #4E0119 100%);
   position: relative;
   overflow: hidden;
   page-break-after: always;
@@ -126,120 +171,182 @@ h2 .num {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 12mm;
-  background: linear-gradient(90deg, var(--vinho) 0%, var(--vinho) 62%, var(--dourado) 62%, var(--dourado) 100%);
+  height: 4mm;
+  background: linear-gradient(90deg, var(--dourado) 0%, var(--dourado) 64%, var(--teal) 64%, var(--teal) 100%);
 }
 
 .capa::after {
   content: "";
   position: absolute;
-  left: 24mm;
-  right: 24mm;
-  bottom: 20mm;
-  height: 1.2pt;
-  background: var(--dourado);
+  right: -34mm;
+  top: 96mm;
+  width: 96mm;
+  height: 96mm;
+  border: 1.4pt solid rgba(212, 178, 119, 0.35);
+  border-radius: 50%;
 }
 
 .capa__topo {
   display: flex;
   align-items: center;
-  gap: 6mm;
-  margin-bottom: 40mm;
+  gap: 5.5mm;
+  margin-bottom: 16mm;
+  position: relative;
+  z-index: 1;
 }
 
 .capa__brasao {
-  width: 22mm;
-  height: 22mm;
+  width: 21mm;
+  height: 21mm;
   object-fit: contain;
+  padding: 2.2mm;
+  background: #FFFFFF;
+  border-radius: 50%;
 }
 
 .capa__instituicao {
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 9.6pt;
-  line-height: 1.42;
-  color: var(--cinza);
+  font-size: 9.4pt;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .capa__instituicao strong {
   display: block;
-  font-size: 10.6pt;
-  color: var(--vinho);
-  letter-spacing: 0.01em;
+  font-size: 10.8pt;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.6mm;
 }
 
 .capa__selo {
   display: inline-block;
   align-self: flex-start;
+  position: relative;
+  z-index: 1;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 8.2pt;
-  letter-spacing: 0.16em;
+  font-size: 8pt;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--vinho);
-  border: 0.9pt solid var(--dourado);
+  color: var(--amarelo);
+  border: 0.9pt solid rgba(254, 200, 77, 0.7);
   border-radius: 999px;
-  padding: 1.6mm 4.4mm;
-  margin-bottom: 9mm;
+  padding: 1.5mm 4.4mm;
+  margin-bottom: 10mm;
 }
 
 .capa__titulo {
-  font-size: 33pt;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  margin: 0 0 5mm;
-  color: var(--vinho);
-  max-width: 150mm;
+  position: relative;
+  z-index: 1;
+  font-size: 35pt;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  margin: 0 0 6mm;
+  color: #FFFFFF;
+  max-width: 152mm;
 }
 
 .capa__titulo em {
   font-family: Cambria, Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  color: var(--vinho-escuro);
+  color: var(--dourado);
 }
 
 .capa__subtitulo {
-  font-size: 13pt;
-  line-height: 1.45;
-  color: var(--cinza);
-  max-width: 132mm;
+  position: relative;
+  z-index: 1;
+  font-size: 12.6pt;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 138mm;
   margin: 0 0 auto;
 }
 
+/* números de destaque da capa */
+.capa__stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+  border-top: 1.2pt solid rgba(212, 178, 119, 0.55);
+  padding-top: 5mm;
+  margin-bottom: 0;
+}
+
+.capa__stats dt {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 7.4pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 1.4mm;
+}
+
+.capa__stats dd {
+  margin: 0;
+}
+
+.capa__stats .valor {
+  display: block;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 23pt;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--amarelo);
+  letter-spacing: -0.02em;
+}
+
+.capa__stats .rotulo {
+  display: block;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 8pt;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 1.2mm;
+}
+
 .capa__rodape {
-  margin-top: auto;
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   gap: 8mm;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 9.2pt;
-  color: var(--cinza);
-  padding-bottom: 8mm;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 6mm 0 7mm;
+  margin-top: 8mm;
+  border-top: 0.8pt solid rgba(255, 255, 255, 0.22);
 }
 
 .capa__rodape dt {
-  font-size: 7.6pt;
-  letter-spacing: 0.12em;
+  font-size: 7.4pt;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--cinza-claro);
+  color: rgba(254, 200, 77, 0.85);
   margin-bottom: 1.2mm;
 }
 
 .capa__rodape dd {
   margin: 0 0 4mm;
-  color: var(--tinta);
+  color: #FFFFFF;
 }
 
 .capa__nota {
+  position: relative;
+  z-index: 1;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 8pt;
+  font-size: 7.8pt;
   line-height: 1.5;
-  color: var(--cinza-claro);
-  padding-bottom: 8mm;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
 }
 
 /* ------------------------------------------------------------- sumário -- */
 .sumario {
-  margin: 0 0 6mm;
+  margin: 0 0 7mm;
   padding: 0;
   list-style: none;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -248,30 +355,46 @@ h2 .num {
 
 .sumario li {
   display: flex;
-  gap: 3mm;
-  padding: 1.5mm 0;
-  border-bottom: 0.5pt dotted var(--linha);
+  align-items: center;
+  gap: 3.5mm;
+  padding: 1.7mm 0;
+  border-bottom: 0.5pt solid #EDE7EA;
 }
 
 .sumario li span:first-child {
-  color: var(--dourado);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7mm;
+  height: 5.6mm;
+  padding: 0 1mm;
+  background: var(--vinho);
+  color: #FFFFFF;
+  border-radius: 1.2mm;
+  font-size: 8.2pt;
   font-weight: 700;
-  min-width: 5mm;
+  flex: 0 0 auto;
+}
+
+.sumario li span:last-child {
+  color: var(--tinta);
 }
 
 .ficha {
-  background: var(--card);
-  border-left: 3pt solid var(--teal);
-  padding: 4.5mm 5mm;
-  margin: 6mm 0 0;
+  background: linear-gradient(135deg, rgba(141, 3, 51, 0.06) 0%, rgba(10, 176, 171, 0.08) 100%);
+  border-left: 3.4pt solid var(--teal);
+  padding: 3.6mm 4.4mm;
+  margin: 3.5mm 0 0;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 8.6pt;
-  line-height: 1.55;
-  color: var(--cinza);
+  font-size: 8.4pt;
+  line-height: 1.52;
+  color: var(--grafite);
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .ficha strong {
-  color: var(--tinta);
+  color: var(--vinho);
 }
 
 /* -------------------------------------------------------------- tabela -- */
@@ -289,31 +412,45 @@ h2 .num {
 .tabela caption {
   caption-side: top;
   text-align: left;
-  font-size: 8.2pt;
-  letter-spacing: 0.06em;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--cinza-claro);
-  padding-bottom: 1.6mm;
+  color: var(--vinho);
+  padding: 0 0 1.8mm 2.4mm;
+  border-left: 2.6pt solid var(--dourado);
 }
 
 .tabela th {
   text-align: left;
   font-weight: 600;
-  color: var(--vinho);
-  border-bottom: 1pt solid var(--vinho);
-  padding: 1.6mm 2mm;
-  background: #FAF7F8;
+  font-size: 8.2pt;
+  line-height: 1.3;
+  color: #FFFFFF;
+  background: var(--vinho);
+  padding: 1.9mm 2mm;
+  border: 0;
+}
+
+.tabela th + th {
+  border-left: 0.6pt solid rgba(255, 255, 255, 0.22);
 }
 
 .tabela td {
   padding: 1.5mm 2mm;
   border-bottom: 0.5pt solid var(--linha);
   color: var(--tinta);
+  line-height: 1.35;
   vertical-align: top;
 }
 
 .tabela tbody tr:nth-child(even) td {
-  background: #FBFAFA;
+  background: #FBF6F8;
+}
+
+.tabela tbody tr.total td {
+  background: #F8EFDC;
+  border-bottom: 0.8pt solid var(--dourado);
 }
 
 .tabela .num,
@@ -323,22 +460,14 @@ h2 .num {
 }
 
 .tabela .valor {
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--vinho);
   white-space: nowrap;
-}
-
-.tabela th {
-  font-size: 8.2pt;
-  line-height: 1.3;
-}
-
-.tabela td {
-  line-height: 1.35;
 }
 
 .tabela--compacta td,
 .tabela--compacta th {
-  padding: 1.1mm 1.8mm;
+  padding: 1.15mm 1.8mm;
   font-size: 8.2pt;
 }
 
@@ -354,6 +483,11 @@ h2 .num {
 /* --------------------------------------------------------------- figura -- */
 .figura {
   margin: 3mm 0 6mm;
+  padding: 3mm 3mm 2.4mm;
+  background: #FCF8FA;
+  border: 0.7pt solid #F0E3E9;
+  border-top: 2.4pt solid var(--teal);
+  border-radius: 1.6mm;
   break-inside: avoid;
   page-break-inside: avoid;
 }
@@ -374,7 +508,7 @@ h2 .num {
 
 .figura figcaption strong {
   color: var(--vinho);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .figura .fonte {
@@ -388,179 +522,344 @@ h2 .num {
 .destaques {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3mm;
+  gap: 3.4mm;
   margin: 3mm 0 5mm;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
 .destaque {
-  border: 0.7pt solid var(--linha);
-  border-top: 2.2pt solid var(--vinho);
-  padding: 3mm 3.4mm;
-  background: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 4.2mm 4.4mm 3.8mm;
+  border: 0;
+  border-radius: 2.4mm;
+  background: linear-gradient(150deg, #9E0A3C 0%, var(--vinho) 55%, var(--vinho-escuro) 100%);
+  color: #FFFFFF;
 }
 
-.destaque--teal { border-top-color: var(--teal); }
-.destaque--dourado { border-top-color: var(--dourado); }
+.destaque::after {
+  content: "";
+  position: absolute;
+  right: -9mm;
+  top: -9mm;
+  width: 26mm;
+  height: 26mm;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.destaque--teal {
+  background: linear-gradient(150deg, #12C4BE 0%, var(--teal) 55%, var(--teal-escuro) 100%);
+}
+
+.destaque--dourado {
+  background: linear-gradient(150deg, #E3C68F 0%, var(--dourado) 55%, #C29B55 100%);
+}
+
+.destaque--gradiente {
+  background: linear-gradient(140deg, var(--vinho) 0%, var(--vinho-claro) 45%, var(--teal) 100%);
+}
 
 .destaque dt {
+  position: relative;
+  z-index: 1;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 7.6pt;
-  letter-spacing: 0.08em;
+  font-size: 7.4pt;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--cinza-claro);
-  margin-bottom: 1mm;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.6mm;
 }
 
 .destaque dd {
+  position: relative;
+  z-index: 1;
   margin: 0;
 }
 
 .destaque .valor {
   display: block;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 17pt;
+  font-size: 21pt;
   font-weight: 700;
-  color: var(--vinho);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
-
-.destaque--teal .valor { color: var(--teal); }
-.destaque--dourado .valor { color: #A07B26; }
 
 .destaque .rotulo {
   display: block;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 8pt;
-  color: var(--cinza);
-  margin-top: 1.2mm;
-  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 1.6mm;
+  line-height: 1.38;
 }
+
+.destaque--dourado dt { color: rgba(61, 42, 6, 0.75); }
+.destaque--dourado .valor { color: #2E1F04; }
+.destaque--dourado .rotulo { color: rgba(46, 31, 4, 0.82); }
 
 /* ---------------------------------------------------------------- cards -- */
 .cartoes {
   display: grid;
-  gap: 3mm;
+  gap: 2.6mm;
   margin-top: 2mm;
 }
 
 .cartao {
-  border: 0.7pt solid var(--linha);
-  border-left: 2.6pt solid var(--vinho);
-  padding: 3.4mm 3.8mm;
+  display: grid;
+  grid-template-columns: 46mm 1fr;
+  gap: 0 5mm;
+  border: 0.7pt solid #EFE1E7;
+  border-left: 3.2pt solid var(--vinho);
+  border-radius: 2mm;
+  padding: 2.9mm 3.4mm;
+  background: #FCF7F9;
   break-inside: avoid;
   page-break-inside: avoid;
 }
 
-.cartao--teal { border-left-color: var(--teal); }
-.cartao--dourado { border-left-color: var(--dourado); }
-.cartao--neutral { border-left-color: #9A9A9A; }
-
-.cartao__tag {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 7.2pt;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--cinza-claro);
+.cartao__valor {
+  padding-right: 4mm;
+  border-right: 0.6pt solid rgba(26, 26, 26, 0.09);
 }
 
-.cartao h3 {
-  font-size: 10.4pt;
-  margin: 1mm 0 1.6mm;
-  color: var(--tinta);
+.cartao--teal {
+  border-left-color: var(--teal);
+  border-color: #DDF1F0;
+  background: #F2FBFA;
+}
+
+.cartao--dourado {
+  border-left-color: var(--dourado);
+  border-color: #F2E8D3;
+  background: #FDF9EF;
+}
+
+.cartao--neutral {
+  border-left-color: #8C8C8C;
+  border-color: #E6E6E6;
+  background: #F7F7F7;
+}
+
+.cartao__tag {
+  display: inline-block;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 6.6pt;
   font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: var(--vinho);
+  border-radius: 999px;
+  padding: 0.8mm 2.4mm;
+}
+
+.cartao--teal .cartao__tag { background: var(--teal); }
+.cartao--dourado .cartao__tag { background: var(--ouro); }
+.cartao--neutral .cartao__tag { background: #7A7A7A; }
+
+.cartao h3 {
+  font-size: 10.2pt;
+  margin: 0 0 1.4mm;
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cartao h3::before {
+  display: none;
 }
 
 .cartao__dado {
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 8.4pt;
+  font-size: 7.4pt;
+  line-height: 1.35;
   color: var(--cinza);
-  margin: 0 0 1.8mm;
+  margin: 1.6mm 0 0;
+  text-align: left;
+  hyphens: none;
 }
 
 .cartao__dado strong {
   color: var(--vinho);
-  font-size: 13pt;
+  font-size: 15pt;
   display: block;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.8mm;
 }
 
+.cartao--teal .cartao__dado strong { color: var(--teal-escuro); }
+.cartao--dourado .cartao__dado strong { color: var(--ouro); }
+.cartao--neutral .cartao__dado strong { color: var(--grafite); }
+
 .cartao__texto {
-  font-size: 9.6pt;
-  line-height: 1.52;
+  font-size: 9.1pt;
+  line-height: 1.45;
   margin: 0;
 }
 
 .cartao__fonte {
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 7.4pt;
+  font-size: 7.1pt;
   color: var(--cinza-claro);
-  margin: 1.6mm 0 0;
+  margin: 1.4mm 0 0;
+  padding-top: 1mm;
+  border-top: 0.5pt dotted #DCD2D7;
 }
 
 /* --------------------------------------------------------------- listas -- */
 .lista-conclusoes,
 .lista-limites {
   margin: 0 0 4mm;
-  padding-left: 5.5mm;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
 }
 
-.lista-conclusoes li,
-.lista-limites li {
-  margin-bottom: 2.2mm;
+.lista-conclusoes li {
+  position: relative;
+  padding-left: 9mm;
+  margin-bottom: 2.6mm;
   text-align: justify;
 }
 
-.lista-limites li {
-  font-size: 9.9pt;
-  color: var(--cinza);
+.lista-conclusoes li::before {
+  counter-increment: item;
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 6mm;
+  height: 6mm;
+  border-radius: 50%;
+  background: var(--vinho);
+  color: #FFFFFF;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 7.6pt;
+  font-weight: 700;
+  text-align: center;
+  line-height: 6mm;
 }
 
 .lista-conclusoes strong {
   color: var(--vinho);
 }
 
+.lista-limites li {
+  background: #FDF9EF;
+  border-left: 2.6pt solid var(--dourado);
+  border-radius: 0 1.6mm 1.6mm 0;
+  padding: 2.2mm 3mm;
+  margin-bottom: 2.2mm;
+  font-size: 9.8pt;
+  color: var(--grafite);
+  text-align: justify;
+}
+
 /* ------------------------------------------------------------ referências -- */
+.citacao {
+  position: relative;
+  overflow: hidden;
+  margin: 6mm 0 0;
+  padding: 4.6mm 5mm 4.2mm;
+  border-radius: 2.4mm;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, #9E0A3C 0%, var(--vinho) 52%, var(--vinho-escuro) 100%);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.citacao::after {
+  content: "";
+  position: absolute;
+  right: -12mm;
+  top: -12mm;
+  width: 34mm;
+  height: 34mm;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.citacao__rotulo {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 2mm;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 7.4pt;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(254, 200, 77, 0.95);
+  text-align: left;
+}
+
+.citacao__texto {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 9.2pt;
+  line-height: 1.52;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: left;
+}
+
+.citacao__texto strong {
+  color: #FFFFFF;
+}
+
 .referencias {
   padding-left: 0;
   list-style: none;
-  font-size: 9.4pt;
+  font-size: 9.3pt;
 }
 
 .referencias li {
-  margin-bottom: 2.6mm;
-  padding-left: 6mm;
-  text-indent: -6mm;
+  margin-bottom: 3mm;
+  padding: 0 0 2.6mm 5mm;
+  border-left: 1.6pt solid #EBDCE3;
+  border-bottom: 0.5pt dotted #EFE8EB;
   line-height: 1.45;
   word-break: break-word;
 }
 
 .referencias .fonte-nome {
-  font-weight: 600;
-  color: var(--tinta);
+  font-weight: 700;
+  color: var(--vinho);
 }
 
 /* --------------------------------------------------------------- anexos -- */
 .anexo h2 {
-  font-size: 13pt;
+  font-size: 13.4pt;
+}
+
+.anexo h2 .num {
+  background: var(--teal);
 }
 
 .codigo {
   font-family: Consolas, "Courier New", monospace;
-  font-size: 8pt;
-  background: var(--card);
-  border-left: 2.4pt solid var(--dourado);
-  padding: 3mm 3.6mm;
-  line-height: 1.55;
+  font-size: 7.5pt;
+  background: #241A1F;
+  color: #F5EDE6;
+  border-left: 3pt solid var(--dourado);
+  border-radius: 0 2mm 2mm 0;
+  padding: 2.8mm 3.6mm;
+  line-height: 1.5;
   white-space: pre-wrap;
-  color: #2A2A2A;
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .assinatura {
-  margin-top: 10mm;
+  margin-top: 9mm;
+  padding-top: 5mm;
+  border-top: 1.2pt solid var(--dourado);
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 9pt;
   color: var(--cinza);
@@ -568,12 +867,11 @@ h2 .num {
 
 .assinatura strong {
   display: block;
-  color: var(--tinta);
-  font-size: 9.6pt;
+  color: var(--vinho);
+  font-size: 10pt;
 }
 
 @media print {
   html { background: #FFFFFF; }
-  body { font-size: 10.6pt; }
   a { color: inherit; text-decoration: none; }
 }
